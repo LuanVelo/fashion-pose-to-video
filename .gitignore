@@ -31,3 +31,6 @@ desktop.ini
 02_library/products/**/*.jpeg
 02_library/products/**/*.webp
 04_experiments/**/reviews/
+03_references/**/keypoints/
+03_references/**/prescreen*/
+03_references/**/cuts/

@@ -4,6 +4,9 @@ One line per decision: date, decision, why, where it is detailed. Newest on top.
 
 | Date | Decision | Why | Details |
 |---|---|---|---|
+| 2026-11-28 | Approved poses: `look-02`, `w-side-05`, `w-side-04`*, `w-shift-02`*, `w-shift-03`, `m-shift-01` (* products with free hands only) | EXP-009…013, user review | catalog.csv, CHANGELOG #85 |
+| 2026-11-28 | A cap/hat that changes when the head turns is accepted (model bias; side/back references are out of scope) | user | EXP-013 |
+| 2026-11-28 | Poses of ~4.5-5 s are accepted (video length follows the pose); new poses come from the keypoint pre-screen | most sources turn before 5.2 s | EXP-012 |
 | 2026-11-28 | Approved pose list = poses that do not turn: `look-02`, `w-side-05`, `w-side-04` (cut). `w-turn-03` works but stays out | no turns for now (user) | catalog.csv, CHANGELOG #83 |
 | 2026-11-28 | `m-side-03`, `w-hands-02`, `w-side-01` not used | they turn to the back in the second half; cut before the turn they would last only 2-2.5 s | catalog.csv, CHANGELOG #82 |
 | 2026-11-28 | A pose that puts both hands on the body is not matched with a product holding an object in the hand (bag); a bag that floats or changes there is a request mismatch, not a generation defect | the hand cannot be on the hips and hold the bag (user, EXP-011) | EXP-011 result, CHANGELOG #81 |

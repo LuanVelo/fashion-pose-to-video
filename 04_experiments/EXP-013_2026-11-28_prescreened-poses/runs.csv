@@ -1,0 +1,10 @@
+product,pose,frame0_seed,video_seed,frames_pose,frames_video,output,claude_verdict,user_verdict,note
+caramel-tank-jeans,w-shift-02,1,20261121,108,124,motion/video/caramel-tank-jeans__w-shift-02/s1-v20261121,PASS,FAIL (request mismatch),the bag floats and the hand goes to it: hand-held object + hand movement
+navy-polo-jeans,w-shift-02,1,20261121,108,124,motion/video/navy-polo-jeans__w-shift-02/s1-v20261121,PASS,PASS,
+farm-giovanna-jeans,w-shift-02,1,20261121,108,124,motion/video/farm-giovanna-jeans__w-shift-02/s1-v20261121,PASS,FAIL (request mismatch),the bag floats and the hand goes to it
+caramel-tank-jeans,w-shift-03,1,20261121,113,124,motion/video/caramel-tank-jeans__w-shift-03/s1-v20261121,PASS,PASS,
+navy-polo-jeans,w-shift-03,3,20261121,113,124,motion/video/navy-polo-jeans__w-shift-03/s3-v20261121,PARTIAL,FAIL,black wristband invented (from the first frame; no clean candidate)
+farm-giovanna-jeans,w-shift-03,1,20261121,113,124,motion/video/farm-giovanna-jeans__w-shift-03/s1-v20261121,PARTIAL,PASS,cap becomes a headscarf when the head turns: accepted as model bias (user)
+caramel-tank-jeans,m-shift-01,1,20261121,113,124,motion/video/caramel-tank-jeans__m-shift-01/s1-v20261121,PASS,PASS,
+navy-polo-jeans,m-shift-01,20261121,20261121,113,124,motion/video/navy-polo-jeans__m-shift-01/s20261121-v20261121,PASS,PASS,
+farm-giovanna-jeans,m-shift-01,1,20261121,113,124,motion/video/farm-giovanna-jeans__m-shift-01/s1-v20261121,PARTIAL,PASS,cap becomes a headscarf when the head turns: accepted as model bias (user)

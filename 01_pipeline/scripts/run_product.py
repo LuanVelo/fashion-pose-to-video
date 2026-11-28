@@ -109,6 +109,9 @@ def video(product, pose, s0, vseeds):
     g0 = json.load(open(os.path.join(WF, "W5_video_v21_api.json"), encoding="utf-8"))
     # video length follows the pose (124 frames = 5.2 s; trimmed poses are shorter, EXP-011)
     n = len(json.load(open(os.path.join(IN, "motion", "poses", pose, "keypoints.json"))))
+    # MiniMax H3 rounds the length UP to its frame grid (seen: 100 -> 107, 108 -> 124, 124 -> 124; EXP-013), and
+    # the frames past the pose are unguided -> snap DOWN to the grid (17 t - 12), resampling the pose a few frames
+    n = max(m for m in range(5, 125, 17) if m <= n) if n < 124 else 124
     g0["211"]["inputs"]["num_frames"] = n
     g0["216"]["inputs"]["length"] = n
     ids, names = [], []

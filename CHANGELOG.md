@@ -11,6 +11,12 @@ Path abbreviations:
 
 ---
 
+## 2026-11-28 — #85 EXP-012 pose pre-screen + EXP-013: 3 new approved poses
+**EXP-012 (user: find more poses in the videos we have, analyze before testing):** new `01_pipeline/scripts/pose_scan.py` (SDPose at 6 fps on the 131 source videos, ~45 min GPU, no generation; local keypoints) and `pose_prescreen.py` (hard rules from EXP-000…011: frontal incl. 3/4 with the face to the camera, inside a 9:16 crop, no walking, no crossed arms at the start, skeleton complete, no cut to a close-up; ranking by a neutral first frame and moderate motion). Calibrated on `w-side-05` (passes) and 4 known failures (rejected). Only 2 sources pass at 5.2 s, 10 at 4.5 s.
+**EXP-013 (user: "Sim, testar as 3"):** `w-shift-02` (ASOS, 4.5 s), `w-shift-03` and `m-shift-01` (Zalando, 4.7 s): pre-cut clips → W1 v3 with a queue-time length and frame-sampler override (real speed) → catalog, 9:16, keypoints, `normalize_pose.py` → `run_product.py` (3 products, 6 first-frame candidates, 1 video seed). User verdict: **all 3 poses approved**; `w-shift-02` for products with free hands only (bag floats when the hand moves); navy `w-shift-03` failed on an invented wristband from the first frame; FARM cap → headscarf on a head turn accepted as model bias.
+**`run_product.py video`:** MiniMax H3 rounds the length up to its frame grid (100 → 107, 108 → 124; frames past the pose unguided) → the length now snaps down to the grid (17 t − 12).
+**Library:** skeletons of the 3 poses in `02_library/poses/<pose>/` (pose.mp4 + keyframes; originals stay local); `catalog.csv` (3 rows, column `exp013_v21`, approved poses marked `approved`). Approved list: `look-02`, `w-side-05`, `w-side-04`*, `w-shift-02`*, `w-shift-03`, `m-shift-01` (* free hands only). `.gitignore`: local keypoints / cuts / prescreen outputs.
+
 ## 2026-11-28 — #84 Untested side poses also turn
 Frame check (original + skeleton every 12 frames) of `w-side-03`, `w-side-06`, `w-side-07`: all three turn to profile or the back within the 5.2 s (`w-side-07` frontal only 0-72). With the 9 `turn-360` poses, none of the 12 untested poses fits the no-turn rule as a 5.2 s pose. `02_library/poses/catalog.csv` → `turning`. EXP-012 plan (pre-screen all 131 sources for frontal 5.2 s windows) written, waiting for the user.
 
