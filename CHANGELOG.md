@@ -11,6 +11,11 @@ Path abbreviations:
 
 ---
 
+## 2026-11-29 — #94 Upscale of the 48 EXP-014 videos (W6 v3, no colour correction)
+**Requested by the user:** upscale first, colour later (the colour match will run on the final 1080×1920 files, so it also absorbs any tone shift from the upscaler; the colour method is still open, #93).
+**New `01_pipeline/scripts/upscale_batch.py <src folder> <tag>`:** copies each video to `IN/motion/upscale/<tag>/<name>.mp4` and queues `W6_upscale_v3_api.json` (overrides node 1 name, node 2 base folder, node 10 file) → `OUT/motion/upscale/<tag>/<name>/video_2x_*.mp4` (1792×3200) + `video_1080x1920_*.mp4`. Skips videos already done; the originals are untouched. Same W6 v3 graph, no new workflow version.
+**Run:** source `OUT/motion/share/EXP-014_store-a/` (48 videos), queued by Claude on the user's request. First output checked: 1080×1920, 124 frames, 24 fps, audio kept. Local share folders renamed to aliases (`EXP-014_store-a`, `EXP-014_store-a_report`).
+
 ## 2026-11-29 — #93 Open item: colour and light of the video
 User: colour and overall brightness to be solved later, likely more than light. Logged as an open item in CLAUDE.md (new "Open items" section) and in `00_docs/troubleshooting.md` (status Open; scope: contrast, white balance, skin tone, saturation, consistency).
 
