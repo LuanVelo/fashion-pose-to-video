@@ -1,142 +1,101 @@
 # Fashion pose-to-video
 
-Generate short fashion catalog videos with motion transfer. The pipeline takes the movement from a reference video and applies it to a model wearing the product from your e-commerce photo. Everything runs locally in [ComfyUI](https://github.com/comfyanonymous/ComfyUI) with **native nodes only**: no custom nodes and no paid APIs.
+**Turn one e-commerce product photo into short catalog videos.** A library of approved poses gives the motion; the product photo gives the model, the garment and the accessories. The result is a 9:16 video of the same model, in the same outfit, moving naturally: ready for product pages and social media.
 
-![Original, skeleton, generated video and super-resolution playing together](docs/media/example_4-stages.gif)
+![Original clip, skeleton, generated video and super-resolution playing together](docs/media/example_4-stages.gif)
 
-**1 Original** (reference video) · **2 Skeleton** (extracted motion) · **3 Generated** (896×1600) · **4 Super-resolution** (1080×1920). Higher quality video: [`docs/media/example_4-stages.mp4`](docs/media/example_4-stages.mp4).
+**1 Reference clip** · **2 Pose skeleton** (the motion) · **3 Generated video** · **4 Final 1080×1920**. Higher quality: [`docs/media/example_4-stages.mp4`](docs/media/example_4-stages.mp4).
 
-![Pipeline in 5 steps](docs/media/pipeline.jpg)
+| | |
+|---|---|
+| **Input** | one front, full-body product photo |
+| **Output** | 4–5 s catalog videos, 1080×1920, 24 fps, one per pose |
+| **Runs on** | one local GPU (RTX 4090, 24 GB), ~5 min per video |
+| **Built with** | [ComfyUI](https://github.com/comfyanonymous/ComfyUI), **native nodes only**: no custom nodes, no paid APIs |
+| **Models** | SDPose (pose) · FLUX.2 klein 9B KV (first frame) · MiniMax H3 + pose ControlNet (video) · RelayVSR (upscale) |
 
 ---
 
 ## Contents
 
 - [How it works](#how-it-works)
-- [The 3 production workflows](#the-3-production-workflows)
-- [Step by step](#step-by-step)
+- [Pose library](#pose-library)
+- [Results](#results)
+- [Quick start](#quick-start)
 - [Requirements](#requirements)
 - [Models (download)](#models-download)
-- [Input and output folders](#input-and-output-folders)
-- [Base settings](#base-settings)
-- [Results and lessons learned](#results-and-lessons-learned)
-- [Troubleshooting](00_docs/troubleshooting.md): known problems, fixes and untested ideas
 - [Repository layout](#repository-layout)
+- [Documentation](#documentation)
 - [What is not in this repository](#what-is-not-in-this-repository)
 
 ---
 
 ## How it works
 
-Pose extraction runs **once per movement** and goes into a pose catalog. After that, any product can be combined with any pose in the catalog.
-
 ```mermaid
 flowchart LR
-    subgraph P1["1 · Pose extraction (W1) · ~1 min"]
-        A["Reference video<br/>one person, full body,<br/>static camera"] --> B["Cut the clip<br/>(start + length in seconds,<br/>converted with the fps)"]
-        B --> C["Resample to<br/>124 frames"]
-        C --> D["SDPose wholebody<br/>skeleton WITHOUT face,<br/>WITH head"]
-    end
-
-    D --> K[("Pose catalog<br/>input/motion/poses/#lt;pose#gt;/<br/>pose.mp4 · original.mp4")]
-
-    subgraph P2["2 · First frame + video (W5) · ~5 min"]
-        E["Product photo<br/>(model wearing the garment)"] --> F["Stage 1 · FLUX.2 klein 9B KV<br/>(distilled, 4 steps)<br/>product + skeleton of frame 0<br/>→ first frame 1088×1920"]
-        K --> F
-        F --> G["Stage 2 · MiniMax H3 ref2va<br/>+ turbo LoRA 8 steps<br/>+ Fun ControlNet (pose)<br/>→ video 896×1600, 124 frames"]
-        K --> G
-        E --> G
-    end
-
-    subgraph P3["3 · Upscale (W6) · ~1 min"]
-        H["RelayVSR x2<br/>1792×3200"] --> I["Downscale to<br/>1080×1920"]
-    end
-
-    G --> H
-    I --> J["Final catalog video<br/>1080×1920 · 24 fps · 5 s"]
-    G -.-> L["Side-by-side comparison<br/>original | skeleton | generated"]
+    A["Product photo<br/>front, full body"] --> B["Reframe the photo<br/>to the pose"]
+    L[("Pose library<br/>skeleton videos")] --> B
+    B --> C["First frame<br/>FLUX.2 klein · 6 candidates<br/>~5 s each"]
+    C --> D{"Pick the best"}
+    D --> E["Video<br/>MiniMax H3 + pose ControlNet<br/>~3.5 min"]
+    L --> E
+    E --> F["Upscale<br/>RelayVSR → 1080×1920"]
 ```
 
-**Why two stages?** The video starts from a first frame that already has the right garment in the right pose (stage 1, FLUX.2). H3 then animates from that frame, following the skeleton (stage 2), with the product photo as a reference. Making the frame first keeps the garment much more faithful than generating the video directly.
+1. **Pose library.** Motion is extracted once from studio reference clips as a skeleton video (SDPose) and stored with its keypoints. New poses are found by scanning source videos automatically for frontal, in-frame, steady windows.
+2. **Product preparation.** The product photo is moved and scaled so the model's eyes and ankles sit where the pose expects them.
+3. **First frame.** An image model makes the model, in the outfit of the photo, in the first pose of the skeleton. Six candidates take seconds; a person picks the best one.
+4. **Video.** A video model animates from that frame, following the skeleton with a pose ControlNet and keeping the product photo as a reference.
+5. **Upscale.** Super-resolution to 1080×1920.
 
-**The bridge between steps.** ComfyUI only lists files from its `input` folder, while the workflows save to `output`. The [`catalog.py`](01_pipeline/scripts/catalog.py) script copies results into `input` with fixed names and never deletes anything; a replaced file is kept as `.previous-<date>`.
+A few commands run it end to end ([`run_product.py`](01_pipeline/scripts/run_product.py)); every video also gets a side-by-side report for review. The [technical guide](docs/technical-guide.md) explains every stage, node and setting.
+
+![Pipeline in 5 steps](docs/media/pipeline.jpg)
 
 ---
 
-## The production workflows
-
-| # | Workflow (ComfyUI) | Input | What it does | Output |
-|---|---|---|---|---|
-| 1 | [`motion_W1_extract-pose_v3`](01_pipeline/workflows/ui/production/motion_W1_extract-pose_v3.json) | reference video, pose name, clip start and length (default 5.2 s) | cuts the clip using the fps (`ComfyMathExpression`), resamples to 124 frames, runs SDPose → skeleton without face and with head, at 24 fps | `output/motion/catalog/<pose>/`: pose, original and 4 thumbnails of each |
-| 2a | [`motion_W5_frame0_v21`](01_pipeline/workflows/ui/production/motion_W5_frame0_v21.json) | product photo **reframed to the pose** + `motion/poses/<pose>/pose.mp4` | stage 1 only: first frame (FLUX.2 klein 9B KV, 4 steps), ~5 s; run with several image seeds and **choose one** (hands, arms, sleeves, feet, accessories) | `output/motion/frame0/<product>__<pose>/s<seed>/` |
-| 2b | [`motion_W5_video_v21`](01_pipeline/workflows/ui/production/motion_W5_video_v21.json) | the **chosen** first frame + the reframed product + `pose.mp4` | stage 2 only: video (H3 + turbo LoRA + ControlNet 0.6/0.5 + INT8 + sparse attention), ~3.5 min; video prompt without "stripes", pose-neutral motion | `output/motion/video/<product>__<pose>/<run>/` |
-| 3 | [`motion_W6_upscale_v3`](01_pipeline/workflows/ui/production/motion_W6_upscale_v3.json) | `motion/production/<name>.mp4` | RelayVSR x2, then downscale to 1080×1920; audio and fps copied from the input | same production folder: `video_2x` and `video_1080x1920` |
-
-Every workflow exists in three forms in this repo:
-- **UI** (`01_pipeline/workflows/ui/production/*.json`): the file you open in ComfyUI, with groups and a usage note.
-- **API** (`*_api.json`): the same graph in ComfyUI's API format.
-- **Generator** (`build_*.py`): the Python script that writes the API JSON. It is the source of truth for each version.
-
-**Speed (W5 v12 → v16, 2026-11-22):** the video went from ~27 min (v9/v11) to **~8.5 min end to end** with the same garment and motion and a slightly softer face. Steps: turbo LoRA 8 steps (v12, 14 min, but it painted the skeleton on the body) → ControlNet strength 0.6 / end 0.5 (v13, lines gone) → ComfyUI's native INT8 attention on the video model (v14, video 7 → 3.4 min) and on the first frame (v15, 4.9 → 3.1 min). v15 was promoted to production as v16. **W5 v17 → v20 (2026-11-23): ~8.4 → ~4.9 min** with native sparse attention on the video (v17) and the distilled FLUX.2 klein 9B KV for the first frame (4 steps in 3 s instead of 28 steps in 3 min; v18 copied the pose of the product photo, fixed in v19). v19 was promoted as v20. Details in [Speed](#speed) and in `CHANGELOG.md` #39–#58.
-
-**Side tool (test): W7 image super-resolution.** [`motion_W7_image-sr_v3`](01_pipeline/workflows/ui/tools/motion_W7_image-sr_v3.json) (x2) and [`motion_W7_image-sr-x4_v2`](01_pipeline/workflows/ui/tools/motion_W7_image-sr-x4_v2.json) (x4) upscale **still images** (first frame, product photos) with [Kandinsky ImageSR 2.0](https://github.com/kandinskylab/kandinsky-image-sr) (MIT, one diffusion step) using only native nodes. The release is a "baked" model without the text path, so [`convert_kandinsky_sr.py`](01_pipeline/scripts/convert_kandinsky_sr.py) rebuilds it in ComfyUI's native Kandinsky 5 Image format for one timestep (t = 0.15 for x2, 0.244 for x4). Frame0 1088×1920 → 2176×3840 in 30 s; much sharper face, knit and denim, same colors. It works frame by frame, so it is **not** for the video (W6 stays). Inputs in `input/image-sr/`, outputs in `output/image-sr/x2|x4/`. Details in `CHANGELOG.md` #60–#64.
-
-**W5 v21 (2026-11-28, `CHANGELOG.md` #79): W5 split in two.** The first frame decides most defects (an extra hand, skeleton lines painted on the clothes, long sleeves instead of 3/4, extra accessories) and costs ~5 s, the video ~3.5 min. So W5 is now two workflows: several first-frame candidates are generated, a person chooses one, and only that one becomes a video. With the product photo reframed to the pose and the corrected video prompt, 10 of 12 test videos were clean (3 products × 2 poses × 2 seeds; the 2 others changed accessories seen from the back: turning poses need a back photo). The whole flow runs with [`run_product.py`](01_pipeline/scripts/run_product.py) `prep | frame0 | video`. Experiments: [`04_experiments/`](04_experiments/README.md) EXP-001…009.
-
-**Pose library: 6 approved poses (2026-11-28/29).** [`02_library/poses/catalog.csv`](02_library/poses/catalog.csv) lists every pose with its status; only the skeletons are in the repo, not the original clips.
+## Pose library
 
 | Pose | Length | Use |
 |---|---|---|
 | `look-02` | 5.2 s | any product |
-| `w-side-05` | 5.2 s | any product (pose starts with feet apart: more first-frame candidates for short dresses / trousers) |
+| `w-side-05` | 5.2 s | any product |
 | `w-shift-03` | 4.7 s | any product |
 | `m-shift-01` | 4.7 s | any product |
-| `w-side-04` | 4.2 s (cut before its turn) | **free hands only** |
-| `w-shift-02` | 4.5 s | **free hands only** |
+| `w-side-04` | 4.2 s | products with free hands |
+| `w-shift-02` | 4.5 s | products with free hands |
 
-*Free hands only*: the pose moves the hands to the body, so a product photo holding an object (bag) fails: the object floats, changes or disappears, or a third hand appears. `run_product.py` prints a warning for that combination (product `meta.json` `holds_object` × pose `free_hands_only`). Turning poses (`w-turn-03` works, with a back photo) are not in the approved list for now. Most e-commerce product videos turn to the back within 5 s, so new poses come from a **keypoint pre-screen** of the source videos ([`pose_scan.py`](01_pipeline/scripts/pose_scan.py) + [`pose_prescreen.py`](01_pipeline/scripts/pose_prescreen.py): frontal incl. 3/4, inside a 9:16 crop, no walking, no crossed arms at the start, no cut to a close-up) before any generation; the video length follows the pose (H3 length snapped to its frame grid).
-
-**Product sweep (EXP-014): 46/48.** 8 store A products (long and mini dresses, dense print, stripes, light fabric, jumpsuit, printed trousers, a bag in the hand) × the 6 poses: **42/42 for products with free hands**; the 2 failures are the bag product on the 2 free-hands poses, as the rule predicts. Edge case: a product photo with the feet together + a pose with the feet apart gives an extra foot in some first-frame candidates (pick another candidate). [Result](04_experiments/EXP-014_2026-11-28_store-a-product-sweep/result.md).
-
-> **W1 v3 ignores the clip start (ComfyUI 0.46.2 bug).** `VideoFrameSample` decodes from the start of the file and drops the trim done by `VideoTemporalCrop`, so W1 v3 always takes the first seconds of the video. Until W1 is fixed, cut the clip beforehand so it starts at 0 s, or leave the start at 0. Details in `CHANGELOG.md` #68.
-
-The test workflows (W1 v1/v2, W2, W3a, W5 v1–v19, W6 v1/v2, W7) are archived in [`01_pipeline/workflows/ui/archive/`](01_pipeline/workflows/ui/archive). Up to W5 v10 / W1 v2 / W6 v2 their labels are in Portuguese.
+Skeletons live in [`02_library/poses/`](02_library/poses/) with their status in `catalog.csv`. Two poses bring the hands to the body, so they are used with products whose photo has free hands; the flow warns automatically when a product holds an object.
 
 ---
 
-## Step by step
+## Results
 
-1. **Install the models** from the [table below](#models-download) into the folders shown.
-2. **Import the production workflows** from `01_pipeline/workflows/ui/production/` into ComfyUI (drag the `.json` onto the canvas, or copy it to `ComfyUI/user/default/workflows/`).
-3. **Extract a pose:** copy the reference video into `ComfyUI/input/`, open `motion_W1_extract-pose_v3`, fill in the pose name and the clip, and run it.
-4. **Add the pose to the catalog:**
+**Product sweep: 46 of 48 videos approved.** Eight products from a fashion store (long and mini dresses, dense prints, stripes, light fabric, a jumpsuit, printed trousers with a jacket, a dress with a bag) × the six poses. **Products with free hands: 42 of 42.** The two others are the bag product on the two free-hands poses, which the flow now flags in advance. Details: [EXP-014](04_experiments/EXP-014_2026-11-28_store-a-product-sweep/result.md).
+
+![The skeleton (top) and the generated video (bottom), frames 0 to 123](docs/media/guide_video_follows_skeleton.jpg)
+
+Every test is documented as an experiment with a plan, runs and a result in [`04_experiments/`](04_experiments/README.md).
+
+---
+
+## Quick start
+
+1. **Install the models** from the [table below](#models-download).
+2. **Import the production workflows** from `01_pipeline/workflows/ui/production/` into ComfyUI.
+3. **Copy a pose** from `02_library/poses/<pose>/` to `ComfyUI/input/motion/poses/<pose>/` (or extract a new one with `motion_W1_extract-pose_v3`, see the [technical guide](docs/technical-guide.md#4-stage-0--pose-library)).
+4. **Generate** (ComfyUI open; use ComfyUI's Python):
    ```bash
-   python -I -X utf8 "01_pipeline/scripts/catalog.py" pose look-02
+   python -I -X utf8 01_pipeline/scripts/run_product.py prep   <product> <photo.png> <pose>
+   python -I -X utf8 01_pipeline/scripts/run_product.py frame0 <product> <pose> 6      # 6 first-frame candidates
+   python -I -X utf8 01_pipeline/scripts/run_product.py video  <product> <pose> <seed> # video from the chosen one + report
    ```
-5. **Generate the video** (W5 v21, see [`run_product.py`](01_pipeline/scripts/run_product.py)):
-   ```bash
-   python -I -X utf8 "01_pipeline/scripts/run_product.py" prep  <product> <photo> <pose>   # reframe the photo to the pose
-   python -I -X utf8 "01_pipeline/scripts/run_product.py" frame0 <product> <pose> 6       # 6 first-frame candidates + candidates.html
-   python -I -X utf8 "01_pipeline/scripts/run_product.py" video <product> <pose> <seed>   # video from the chosen candidate + report
-   ```
-   For many products and one pose, `run_product.py frame0-batch <pose> 6 <product> ...` queues all candidates at once (the image model stays loaded, ~2× faster). Check the candidates at full resolution: **count hands and feet**, sleeves, accessories. Or by hand in ComfyUI: `motion_W5_frame0_v21` (a few image seeds), then `motion_W5_video_v21` with the chosen first frame. Poses need `motion/poses/<pose>/keypoints.json` for the reframing (`pose_keypoints.py extract` on `original.mp4`); poses that fill the frame are scaled to the working framing with `normalize_pose.py`, and a pose that ends in something the flow cannot follow (a turn) is cut with `trim_pose.py`.
-6. **Optional, comparison video:** builds the original | skeleton | generated video.
-   ```bash
-   python -I -X utf8 "01_pipeline/scripts/catalog.py" compare caramel-tank-jeans_look-02 look-02
-   ```
-7. **Upscale:**
-   ```bash
-   python -I -X utf8 "01_pipeline/scripts/catalog.py" upscale caramel-tank-jeans_look-02
-   ```
-   Open `motion_W6_upscale_v3`, pick `motion/production/<name>.mp4`, use the same name and run it (~1 min).
+5. **Upscale** with `motion_W6_upscale_v3` (~1 min).
 
-> **Paths:** `catalog.py` points to `D:\Comfy-Desktop\ComfyUI-Shared\input|output\motion`. Change the `IN` and `OUT` constants at the top of the file to match your install. Run it with ComfyUI's own Python (it needs `av` and `Pillow`, which ship with ComfyUI).
+Paths in the scripts point to `D:\Comfy-Desktop\ComfyUI-Shared\input|output`; change the `IN` / `OUT` constants to your install.
 
-**Turning stages on and off:** right-click a group title and choose *Set Group Nodes to Never/Always*. This is built into ComfyUI. Use it, for example, to redo only the video without redoing the first frame.
-
-**Good reference video:** one person, full body, static camera, good light, at least 5 s, ideally 24 fps and vertical 9:16.
-
-**Good product photo:** the model from the front, full body, head to feet. Free hands if possible (an object in the hand rules out 2 of the 6 poses). For videos with a turn, a back photo helps.
+**Good product photo:** front, full body from head to feet, plain background, ideally free hands.
 
 ---
 
@@ -205,133 +164,6 @@ ComfyUI/models/
 
 ---
 
-## Input and output folders
-
-Paths are relative to ComfyUI's `input` and `output` folders.
-
-```text
-input/
-├── <reference-video>.mp4                   ← W1 input
-└── motion/
-    ├── products/<product>_front.png        ← product photos
-    ├── poses/<pose>/                       ← catalog (catalog.py pose); the W5 pose list
-    │   ├── pose.mp4                        ← read by W5
-    │   ├── original.mp4
-    │   └── keyframes/pose-1..4.png, original-1..4.png
-    ├── poses_parked/rejected|untested/     ← poses kept out of the W5 list
-    ├── sources/                            ← reference clips for W1 (pre-cut, start 0)
-    ├── production/<product>_<pose>.mp4     ← W6 input (catalog.py upscale)
-    └── _archive/                           ← old test inputs
-
-output/motion/
-├── catalog/<pose>/                         ← W1 output
-│   ├── pose_00001_.mp4 · original_00001_.mp4
-│   └── keyframes/
-├── experiments/EXP-<nnn>_…/<generation>/   ← tests (video, report.mp4, review_sheet.jpg, review.json)
-├── reports.html                            ← local page: every generation, product | original | skeleton | generated
-├── _archive/                               ← old test outputs (W2…W6 v1, W5_v1…v19, catalogo, producao)
-└── production/<product>_<pose>/            ← W5 and W6 outputs
-    ├── frame0_00001_.png                   ← first frame (1536×2720)
-    ├── video_00001_.mp4                    ← generated video (896×1600)
-    ├── compare.mp4                         ← original | skeleton | generated
-    ├── video_2x_00001_.mp4                 ← 1792×3200
-    └── video_1080x1920_00001_.mp4          ← final video
-```
-
----
-
-## Base settings
-
-| | Stage 1 · first frame | Stage 2 · video |
-|---|---|---|
-| Model | FLUX.2 klein 9B **KV** (distilled) fp8 + qwen_3_8b, `FluxKVCache` | MiniMax H3 ref2va int8 + qwen3vl 32B |
-| References | image 1 = product (**2 MP**) · image 2 = skeleton of frame 0 (**2 MP**), via `ReferenceLatent` | ref 1 = product (`max`) · frame 0 = stage 1 output (`MiniMaxH3AddGuide`) |
-| Resolution | 1088×1920 | 896×1600, 124 frames, 24 fps |
-| Sampling | **4 steps · CFG 1** · euler | **turbo LoRA `minimax_h3_fl2v_turbo_8step_v1.0`, 8 steps** · guidance 1.0 · res_multistep (turbo OFF = 20 steps) |
-| Control | — | Fun ControlNet union, **strength 0.6, end_percent 0.5** |
-| Attention | INT8 (`Model Attention Backend` → `comfy kitchen attention`) | INT8 (same) + block-sparse (`Model Sparse Attention`, sol-attn, tau 1.3, from 20%) |
-| VAE | `flux2-vae` | video fp16 + audio fp32 |
-| Seed | 20261121 (fixed) | 20261121 (fixed) |
-
-The stage 1 prompt tells the model to copy the garment **only from image 1** and the pose, framing and size in the frame **only from the skeleton in image 2** (without that, the distilled model copies the pose of the product photo), and the garment description field is left empty on purpose: when there is text describing the outfit, the text wins over the image.
-
----
-
-## Results and lessons learned
-
-> **Something went wrong?** [`00_docs/troubleshooting.md`](00_docs/troubleshooting.md) lists every known problem (symptom → cause → fix, with its status and evidence) and the ideas not tested yet.
-
-The full log, with every change and the reason for it, is in [`CHANGELOG.md`](CHANGELOG.md).
-
-### Cross-eyed or misplaced eyes → `end_percent 0.7`
-
-The generated person's head has different proportions from the person in the reference video. The skeleton's eye and nose points land on the generated model's eyebrows, and the ControlNet pulls the eyes there. The fix was to release the ControlNet for the last 30% of the steps, which is when facial detail is drawn. Motion and garment did not change.
-
-![Face in 12 frames: v7 (end 1.0) on top, v9 (end 0.7) below](docs/media/face_v7_vs_v9.jpg)
-
-### Never remove the head from the skeleton
-
-Without the head, the *union* ControlNet starts reading the stick figure as a line map and draws the skeleton lines onto the clothes.
-
-![v8 without head vs v9](docs/media/v8_vs_v9.jpg)
-
-### Upscaling adds sharpness but does not fix defects
-
-RelayVSR x2 makes the face, hair and fabric texture much sharper, with a bit more contrast on the skin. Defects from the generation are still there, only more visible. That is why the face is fixed during generation.
-
-![Zoom before vs after upscale](docs/media/upscale_zoom.jpg)
-
-### Speed
-
-Measured on an RTX 4090, product `caramel-tank-jeans`, pose `look-02`, same seeds.
-
-![All versions side by side, v9 to v16 + upscale](docs/media/speed_v9_to_v16.jpg)
-
-*Frame 60 of each version. Video: [`docs/media/speed_v9_to_v16.mp4`](docs/media/speed_v9_to_v16.mp4). v12 shows the skeleton lines painted by the turbo LoRA with a strong ControlNet; from v13 on the bag stays in the hand.*
-
-| Version | Change | Stage 1 | Video | Total | Image |
-|---|---|---|---|---|---|
-| v9 / v11 | base (20 steps, first frame 1536×2720) | ~7 min | ~20 min | **27.7 min** | approved base |
-| v12 | turbo LoRA 8 steps + first frame 1088×1920 | 4.9 min | 7.6 min | 14.3 min | skeleton lines painted on the body |
-| v13 | + ControlNet strength 0.6, end 0.5 | (cache) | 7.0 min | ~14 min | lines gone, bag kept, face slightly softer |
-| v14 | + INT8 attention on the video model | (cache) | 3.4 min | ~9.5 min | same as v13 |
-| **v15 → v16** | + INT8 attention on the first frame | 3.1 min | 3.6 min | **8.4 min** (cold cache) | same as v14 |
-| v16 + W6 v3 | + RelayVSR upscale to 1080×1920 | | +47 s | ~9.2 min | sharper face, curls and knit |
-| v17 | + sparse attention on the video (sol-attn) | 3.1 min | 3.2 min | 8.1 min | same as v16 |
-| v18 | + first frame with klein 9B **KV distilled**, 4 steps | 15 s | 3.0 min | 5.0 min | garment faithful, but **copied the pose of the product photo** |
-| **v19 → v20** | + product 2 MP, skeleton 2 MP, prompt "pose only from image 2" | **3 s** | 2.9 min | **4.9 min** (cold cache) | follows the skeleton from frame 0 |
-| v20 + W6 v3 | + RelayVSR upscale to 1080×1920 | | +47 s | **~5.7 min** | |
-
-- The **turbo LoRA** with a strong ControlNet copies the stick figure into the pixels; loosening the ControlNet fixes it and the motion still follows the pose.
-- **INT8 attention** (`Model Attention Backend` → `comfy kitchen attention`) is native in ComfyUI 0.46: the same idea as SageAttention, nothing to install, ~2× on the video with no visible change.
-- **Sparse attention** (`Model Sparse Attention`, native, sol-attn) makes each sparse video step ~30% faster with no visible change; the gain is small (~20 s) because the turbo video has only 8 steps.
-- The **distilled klein 9B KV** (4 steps, CFG 1, reference images cached) makes the first frame ~60× faster. It needs the skeleton at the same size as the product and an explicit prompt, otherwise it copies the pose of the product photo.
-- Not used: lower resolution + upscale (704×1248 deforms the face and upscaling does not fix it).
-- The **W6 upscale** is still worth it with the fast W5: it delivers the 1080×1920 size the platforms want and gives back the detail the 8-step face loses, for under a minute.
-
-![Fast W5 (v16) vs W6 upscale, frame 60](docs/media/upscale_zoom_v16.jpg)
-
-![Skeleton, v17, v18 and v19 (= v20), frames 0 to 123](docs/media/speed_v17_to_v20_frames.jpg)
-
-*v18 starts with the hand in the pocket (the pose of the product photo); v19/v20 follow the skeleton from frame 0.*
-
-### Other lessons
-
-| Test | Result |
-|---|---|
-| Video at 704×1248 | faithful garment, deformed face (face ~100 px wide) |
-| Video at 1088×1920 | good face, but **the garment changed** and it took 59 min: not viable locally |
-| Video at 896×1600 | best balance: faithful garment, good face, ~18–27 min |
-| Skeleton without the 68 face points | no effect on the face (kept, since it is cleaner) |
-| Bag carried in the hand | disappeared in the 20-step video (v9); **kept for the whole video** with turbo + ControlNet 0.6/0.5 (v13–v16) |
-| ComfyUI 0.46.2 bug | occasional `IndexError` in `free_memory` during VAEDecode; running again fixes it |
-| ComfyUI 0.46.2 bug (W1) | `VideoFrameSample` after `VideoTemporalCrop` ignores the crop start: W1 v3 always takes the clip from 0 s. Cut the clip beforehand |
-| Product holding a bag + pose with hands on the body | the bag floats or vanishes, or a third hand appears: request mismatch, warned by `run_product.py` |
-| Product photo feet together + pose feet apart | extra foot in some first-frame candidates (`w-side-05`): generate more candidates |
-| Pose clips from e-commerce product videos | edited videos (full body ~3–4 s → close-up → full body): only ~1 in 4 has 5.2 s without a cut; check the cut frame by frame, and that the model is fully in frame at frame 0 |
-
----
-
 ## Repository layout
 
 One folder per job, numbered in the order of the work (since 2026-11-27, `CHANGELOG.md` #70):
@@ -339,6 +171,7 @@ One folder per job, numbered in the order of the work (since 2026-11-27, `CHANGE
 ```text
 .
 ├── README.md · CHANGELOG.md · CLAUDE.md
+├── docs/technical-guide.md     the technical guide (stages, models, nodes, settings)
 ├── 00_docs/                    what we think and decide
 │   ├── plans/                  plans (e.g. the pose catalog / inputs plan)
 │   ├── research/               research notes (e.g. the face problem, plan A/B/C)
@@ -375,6 +208,18 @@ One folder per job, numbered in the order of the work (since 2026-11-27, `CHANGE
 - Every change goes into `CHANGELOG.md`.
 - Every test is an experiment folder with its plan written first (`04_experiments/README.md`).
 - Every comparison becomes a side-by-side video; every W5 generation gets a report (product | original | skeleton | generated).
+
+---
+
+## Documentation
+
+| Document | What it covers |
+|---|---|
+| [Technical guide](docs/technical-guide.md) | every stage, model, ComfyUI node and setting, with diagrams and examples; design decisions; performance |
+| [Troubleshooting](00_docs/troubleshooting.md) | **many documented solutions**: known issues grouped by symptom, their cause and fix, plus ideas not tested yet |
+| [`04_experiments/`](04_experiments/README.md) | every test with its plan, runs and result |
+| [`00_docs/decisions.md`](00_docs/decisions.md) | one line per decision: what, why, where |
+| [`CHANGELOG.md`](CHANGELOG.md) | every change, newest first |
 
 ---
 
