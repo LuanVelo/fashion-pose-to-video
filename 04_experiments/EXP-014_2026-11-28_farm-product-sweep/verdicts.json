@@ -161,19 +161,23 @@
  },
  "farm-nesgas-white__w-side-04": {
   "claude": "PASS",
-  "note": "Segue as mãos na cintura e a volta; vídeo de 4,2 s (pose cortada)."
+  "note": "Segue as mãos na cintura e a volta; vídeo de 4,2 s (pose cortada).",
+  "user": "PASS"
  },
  "farm-jamaica-mini__w-side-04": {
   "claude": "PASS",
-  "note": "Segue as mãos na cintura e a volta; vídeo de 4,2 s (pose cortada)."
+  "note": "Segue as mãos na cintura e a volta; vídeo de 4,2 s (pose cortada).",
+  "user": "PASS"
  },
  "farm-balone-print__w-side-04": {
   "claude": "PASS",
-  "note": "Segue as mãos na cintura e a volta; vídeo de 4,2 s (pose cortada)."
+  "note": "Segue as mãos na cintura e a volta; vídeo de 4,2 s (pose cortada).",
+  "user": "PASS"
  },
  "farm-ciana-pants__w-side-04": {
   "claude": "PASS",
-  "note": "Segue as mãos na cintura e a volta; vídeo de 4,2 s (pose cortada)."
+  "note": "Segue as mãos na cintura e a volta; vídeo de 4,2 s (pose cortada).",
+  "user": "PASS"
  },
  "farm-mangabeira-bag__w-side-04": {
   "claude": "PARTIAL",
@@ -182,46 +186,57 @@
  },
  "farm-pregas-red__w-side-04": {
   "claude": "PASS",
-  "note": "Segue as mãos na cintura e a volta; vídeo de 4,2 s (pose cortada)."
+  "note": "Segue as mãos na cintura e a volta; vídeo de 4,2 s (pose cortada).",
+  "user": "PASS"
  },
  "farm-tricot-stripes__w-side-04": {
   "claude": "PASS",
-  "note": "Segue as mãos na cintura e a volta; vídeo de 4,2 s (pose cortada)."
+  "note": "Segue as mãos na cintura e a volta; vídeo de 4,2 s (pose cortada).",
+  "user": "PASS"
  },
  "farm-jumpsuit-black__w-side-04": {
   "claude": "PASS",
-  "note": "Segue a pose; com as mãos na cintura a pantalona fica parecida com saia longa (~50–75), depois as pernas voltam."
+  "note": "Segue a pose; com as mãos na cintura a pantalona fica parecida com saia longa (~50–75), depois as pernas voltam.",
+  "user": "PASS"
  },
  "farm-balone-print__w-shift-02": {
   "claude": "PASS",
-  "note": "Refeito com s3 (1ª tentativa s1 tinha mão a mais, pega pelo usuário). Mão no peito e depois solta, 2 mãos em todos os quadros."
+  "note": "Refeito com s3 (1ª tentativa s1 tinha mão a mais, pega pelo usuário). Mão no peito e depois solta, 2 mãos em todos os quadros.",
+  "user": "PASS"
  },
  "farm-mangabeira-bag__w-shift-02": {
   "claude": "FAIL",
-  "note": "Mão a mais no 1º quadro: a mão da bolsa ficou embaixo e o modelo desenhou outra no peito (conflito bolsa × mão no peito; esperado pela regra)."
+  "note": "Mão a mais no 1º quadro: a mão da bolsa ficou embaixo e o modelo desenhou outra no peito (conflito bolsa × mão no peito; esperado pela regra).",
+  "user": "FAIL"
  },
  "farm-nesgas-white__w-shift-02": {
   "claude": "PASS",
-  "note": "Mão no peito no início, depois solta; 2 mãos conferidas no 1º quadro (zoom)."
+  "note": "Mão no peito no início, depois solta; 2 mãos conferidas no 1º quadro (zoom).",
+  "user": "PASS"
  },
  "farm-jamaica-mini__w-shift-02": {
   "claude": "PASS",
-  "note": "Mão no peito no início, depois solta; 2 mãos conferidas no 1º quadro (zoom)."
+  "note": "Mão no peito no início, depois solta; 2 mãos conferidas no 1º quadro (zoom).",
+  "user": "PASS"
  },
  "farm-ciana-pants__w-shift-02": {
   "claude": "PASS",
-  "note": "Mão no peito no início, depois solta; 2 mãos conferidas no 1º quadro (zoom)."
+  "note": "Mão no peito no início, depois solta; 2 mãos conferidas no 1º quadro (zoom).",
+  "user": "PASS"
  },
  "farm-jumpsuit-black__w-shift-02": {
   "claude": "PASS",
-  "note": "Mão no peito no início, depois solta; 2 mãos conferidas no 1º quadro (zoom)."
+  "note": "Mão no peito no início, depois solta; 2 mãos conferidas no 1º quadro (zoom).",
+  "user": "PASS"
  },
  "farm-pregas-red__w-shift-02": {
   "claude": "PASS",
-  "note": "Mão no peito no início, depois solta; 2 mãos conferidas no 1º quadro (zoom)."
+  "note": "Mão no peito no início, depois solta; 2 mãos conferidas no 1º quadro (zoom).",
+  "user": "PASS"
  },
  "farm-tricot-stripes__w-shift-02": {
   "claude": "PASS",
-  "note": "Mão no peito no início, depois solta; 2 mãos conferidas no 1º quadro (zoom)."
+  "note": "Mão no peito no início, depois solta; 2 mãos conferidas no 1º quadro (zoom).",
+  "user": "PASS"
  }
 }

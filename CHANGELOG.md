@@ -13,7 +13,7 @@ Path abbreviations:
 
 ## 2026-11-29 — #86 EXP-014: FARM product sweep (8 products × 6 poses, 48 videos)
 **Requested by the user:** test every approved pose on a random group of FARM products (full body), one phase per pose, to find edge cases and measure accuracy. 8 products downloaded with the user's authorization (images local only; `02_library/products/farm-*/meta.json` with name, URL, risk factor, `holds_object`).
-**Result:** products with free hands work on all 6 poses (48/48 after first-frame choice; user check final for phases 1–4). The bag product fails only on the 2 free-hands poses (`w-side-04`, `w-shift-02`). Edge case: product photo with feet together + pose with feet apart → extra foot at frame 0 (`w-side-05`, solved by more candidates).
+**Result (user's check, all phases): 46/48.** Products with free hands work on all 6 poses (after first-frame choice). The bag product fails only on the 2 free-hands poses (`w-side-04`, `w-shift-02`). Edge case: product photo with feet together + pose with feet apart → extra foot at frame 0 (`w-side-05`, solved by more candidates).
 **New:** `run_product.py frame0-batch` (phase queued at once, ~2× faster first frames) and `hands_warning` (product `holds_object` × pose `free_hands_only`, printed in prep/frame0/video); `02_library/poses/catalog.csv` column `free_hands_only`; `01_pipeline/scripts/progress_page.py` (live progress card). Decisions in `00_docs/decisions.md`. Claude's review misses/over-flags recorded in the result.
 
 ## 2026-11-28 — #85 EXP-012 pose pre-screen + EXP-013: 3 new approved poses

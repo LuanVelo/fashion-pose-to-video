@@ -31,19 +31,19 @@ m-shift-01,farm-jumpsuit-black,PASS,PASS,Segue a pose; pantalona mantida (pernas
 m-shift-01,farm-mangabeira-bag,PASS,PASS,Segue a virada para 3/4 e volta; primeiro quadro limpo de primeira.
 m-shift-01,farm-pregas-red,PASS,PASS,Segue a virada para 3/4 e volta; primeiro quadro limpo de primeira.
 m-shift-01,farm-tricot-stripes,PASS,PASS,Segue a virada para 3/4 e volta; primeiro quadro limpo de primeira.
-w-side-04,farm-nesgas-white,PASS,,"Segue as mãos na cintura e a volta; vídeo de 4,2 s (pose cortada)."
-w-side-04,farm-jamaica-mini,PASS,,"Segue as mãos na cintura e a volta; vídeo de 4,2 s (pose cortada)."
-w-side-04,farm-balone-print,PASS,,"Segue as mãos na cintura e a volta; vídeo de 4,2 s (pose cortada)."
-w-side-04,farm-ciana-pants,PASS,,"Segue as mãos na cintura e a volta; vídeo de 4,2 s (pose cortada)."
-w-side-04,farm-jumpsuit-black,PASS,,"Segue a pose; com as mãos na cintura a pantalona fica parecida com saia longa (~50–75), depois as pernas voltam."
+w-side-04,farm-nesgas-white,PASS,PASS,"Segue as mãos na cintura e a volta; vídeo de 4,2 s (pose cortada)."
+w-side-04,farm-jamaica-mini,PASS,PASS,"Segue as mãos na cintura e a volta; vídeo de 4,2 s (pose cortada)."
+w-side-04,farm-balone-print,PASS,PASS,"Segue as mãos na cintura e a volta; vídeo de 4,2 s (pose cortada)."
+w-side-04,farm-ciana-pants,PASS,PASS,"Segue as mãos na cintura e a volta; vídeo de 4,2 s (pose cortada)."
+w-side-04,farm-jumpsuit-black,PASS,PASS,"Segue a pose; com as mãos na cintura a pantalona fica parecida com saia longa (~50–75), depois as pernas voltam."
 w-side-04,farm-mangabeira-bag,PARTIAL,FAIL,Bolsa SOME quando as mãos vão à cintura e não volta (esperado: produto com bolsa + pose com as mãos no corpo = erro do pedido).
-w-side-04,farm-pregas-red,PASS,,"Segue as mãos na cintura e a volta; vídeo de 4,2 s (pose cortada)."
-w-side-04,farm-tricot-stripes,PASS,,"Segue as mãos na cintura e a volta; vídeo de 4,2 s (pose cortada)."
-w-shift-02,farm-nesgas-white,PASS,,"Mão no peito no início, depois solta; 2 mãos conferidas no 1º quadro (zoom)."
-w-shift-02,farm-jamaica-mini,PASS,,"Mão no peito no início, depois solta; 2 mãos conferidas no 1º quadro (zoom)."
-w-shift-02,farm-balone-print,PASS,,"Refeito com s3 (1ª tentativa s1 tinha mão a mais, pega pelo usuário). Mão no peito e depois solta, 2 mãos em todos os quadros."
-w-shift-02,farm-ciana-pants,PASS,,"Mão no peito no início, depois solta; 2 mãos conferidas no 1º quadro (zoom)."
-w-shift-02,farm-jumpsuit-black,PASS,,"Mão no peito no início, depois solta; 2 mãos conferidas no 1º quadro (zoom)."
-w-shift-02,farm-mangabeira-bag,FAIL,,Mão a mais no 1º quadro: a mão da bolsa ficou embaixo e o modelo desenhou outra no peito (conflito bolsa × mão no peito; esperado pela regra).
-w-shift-02,farm-pregas-red,PASS,,"Mão no peito no início, depois solta; 2 mãos conferidas no 1º quadro (zoom)."
-w-shift-02,farm-tricot-stripes,PASS,,"Mão no peito no início, depois solta; 2 mãos conferidas no 1º quadro (zoom)."
+w-side-04,farm-pregas-red,PASS,PASS,"Segue as mãos na cintura e a volta; vídeo de 4,2 s (pose cortada)."
+w-side-04,farm-tricot-stripes,PASS,PASS,"Segue as mãos na cintura e a volta; vídeo de 4,2 s (pose cortada)."
+w-shift-02,farm-nesgas-white,PASS,PASS,"Mão no peito no início, depois solta; 2 mãos conferidas no 1º quadro (zoom)."
+w-shift-02,farm-jamaica-mini,PASS,PASS,"Mão no peito no início, depois solta; 2 mãos conferidas no 1º quadro (zoom)."
+w-shift-02,farm-balone-print,PASS,PASS,"Refeito com s3 (1ª tentativa s1 tinha mão a mais, pega pelo usuário). Mão no peito e depois solta, 2 mãos em todos os quadros."
+w-shift-02,farm-ciana-pants,PASS,PASS,"Mão no peito no início, depois solta; 2 mãos conferidas no 1º quadro (zoom)."
+w-shift-02,farm-jumpsuit-black,PASS,PASS,"Mão no peito no início, depois solta; 2 mãos conferidas no 1º quadro (zoom)."
+w-shift-02,farm-mangabeira-bag,FAIL,FAIL,Mão a mais no 1º quadro: a mão da bolsa ficou embaixo e o modelo desenhou outra no peito (conflito bolsa × mão no peito; esperado pela regra).
+w-shift-02,farm-pregas-red,PASS,PASS,"Mão no peito no início, depois solta; 2 mãos conferidas no 1º quadro (zoom)."
+w-shift-02,farm-tricot-stripes,PASS,PASS,"Mão no peito no início, depois solta; 2 mãos conferidas no 1º quadro (zoom)."
