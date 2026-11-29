@@ -69,6 +69,9 @@ Extract the motion (pose) from reference videos and apply it to a photo of a mod
 - Videos: 1 person, full body, static camera, good light, ≥5 s, ideally 24 fps, 9:16.
 - Product: front full-body photo, back (if the video has a turn), close-up of print/logo.
 
+## Open items (decided by the user, not started)
+- **Colour and light of the generated video vs the chosen first frame (user, 2026-11-29: more than brightness).** Measured: videos ~8 % darker (background −20, person −13 levels of 255). `color_match.py` (white-point gain) tested on 5 videos, good, but **not applied and not in the flow**: the user will decide. Expected scope beyond brightness: contrast, white balance / colour temperature, skin tone, saturation, consistency across the clip. See `00_docs/troubleshooting.md` (section 1, open).
+
 ## Current state (2026-11-28)
 - **EXP-014 (2026-11-29, CHANGELOG #86): 8 store A products × 6 poses = 46/48 (user)**, free-hands products 42/42; failures = bag product on the 2 free-hands poses → `run_product.py` `hands_warning` (product `meta.json` `holds_object` × `catalog.csv` `free_hands_only`). Tools: `frame0-batch`, `progress_page.py` (live card `OUT/motion/video/EXP-014_status.html`). Share folders: `OUT/motion/share/EXP-014_store-a*` (the `_report` one includes third-party originals: internal only).
 - **Approved poses (6):** `look-02`, `w-side-05`, `w-side-04` (cut, 4.2 s)*, `w-shift-02` (4.5 s)*, `w-shift-03`, `m-shift-01` (4.7 s) — * products with free hands only (CHANGELOG #85). New poses: `pose_scan.py` + `pose_prescreen.py` over the 131 local source videos (EXP-012), then W1 v3 with length override. Cap/hat changes on head turns accepted (model bias).

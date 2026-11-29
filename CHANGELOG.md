@@ -11,6 +11,9 @@ Path abbreviations:
 
 ---
 
+## 2026-11-29 — #93 Open item: colour and light of the video
+User: colour and overall brightness to be solved later, likely more than light. Logged as an open item in CLAUDE.md (new "Open items" section) and in `00_docs/troubleshooting.md` (status Open; scope: contrast, white balance, skin tone, saturation, consistency).
+
 ## 2026-11-29 — #92 Colour match tested on 4 more videos (not applied)
 `color_match.py` (white mode) on 4 random videos: `white-long-dress__w-side-04` 213 → 221 (still 226), `floral-mini-dress__w-side-04` 206 → 218 (221), `printed-tee-light-jeans__m-side-04` 199 → 220 (228), `dense-print-set__w-side-05` 181 → 195 (196); no colour cast, blacks kept. Comparisons `compare_original_still_corrected.mp4` (original | still | corrected) in each run folder. User: not applied to the other videos yet; not part of the flow yet.
 
