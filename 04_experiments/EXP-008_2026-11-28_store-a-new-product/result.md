@@ -1,6 +1,6 @@
-# EXP-008 — FARM Rio product (new model, printed T-shirt): result
+# EXP-008 — store A product (new model, printed T-shirt): result
 
-Plan: `plan.md`. Videos: `output/motion/experiments/EXP-008_2026-11-28_farm-new-product/` (each with `report.mp4`; detail sheets with hand/feet crops were reviewed).
+Plan: `plan.md`. Videos: `output/motion/experiments/EXP-008_2026-11-28_store-a-new-product/` (each with `report.mp4`; detail sheets with hand/feet crops were reviewed).
 
 ## Verdicts (full review, zoom on hands, feet, print)
 | Pose | s20261121 | s111 | s222 |

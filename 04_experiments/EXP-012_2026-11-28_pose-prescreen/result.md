@@ -8,7 +8,7 @@ Passes exactly on the validated `w-side-05` window (0–5.2 s); rejects the sour
 ## Result
 | Window length | Videos with a passing window |
 |---|---|
-| 5.2 s | 2 / 131 (one is the `w-side-05` source; the other is `zalando_puc22e0ka` 11.0–16.4 s with a hand to the face) |
+| 5.2 s | 2 / 131 (one is the `w-side-05` source; the other is `src-c03` 11.0–16.4 s with a hand to the face) |
 | 4.8 s | 4 |
 | 4.5 s | 10 |
-Most e-commerce product videos turn to the back before 5 s; Zalando videos cut to a close-up at 4.88 s. Six windows were checked by eye; 3 were chosen and tested in EXP-013 (all 3 approved).
+Most e-commerce product videos turn to the back before 5 s; store C videos cut to a close-up at 4.88 s. Six windows were checked by eye; 3 were chosen and tested in EXP-013 (all 3 approved).

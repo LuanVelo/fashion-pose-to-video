@@ -1,6 +1,6 @@
 # Pose catalog (skeletons) — extracted, NOT validated
 
-26 pose skeletons extracted with `motion_W1_extract-pose_v3` (SDPose whole-body, no face, with head) from studio product videos of fashion e-commerce stores (ASOS, Zalando). Each one is **5.2 s, 124 frames at 24 fps, 576×1024 (9:16)**, the same format as `look-02`.
+26 pose skeletons extracted with `motion_W1_extract-pose_v3` (SDPose whole-body, no face, with head) from studio product videos of fashion e-commerce stores (store B, store C). Each one is **5.2 s, 124 frames at 24 fps, 576×1024 (9:16)**, the same format as `look-02`.
 
 > **Status (2026-11-27): not validated.** In W5 v20 most of these skeletons make stage 2 change the garment and paint the skeleton lines on it as stripes. The defect depends on the pose *and* the product: even `look-02` fails with a second product. All results below come from **one seed** and a sparse review, so a "pass" is not proof. The validation plan is in [`00_docs/plans/plan-2026-11-27-pose-catalog-and-inputs.md`](../../00_docs/plans/plan-2026-11-27-pose-catalog-and-inputs.md) (CHANGELOG #69).
 
@@ -27,7 +27,7 @@ With the navy polo product: `look-02` fails (blue waves on the polo), `w-turn-03
 `<gender>-<type>-<nn>`: `w` women, `m` men. Types: `turn` (turn toward the back and/or back to the front), `side` (profile, look over the shoulder), `hands` (hands on hips, in the hair, on the garment), `shift` (weight shift, small moves), `walk` (walks toward the camera). Numbers have gaps: four planned clips (`m-side-01`, `m-turn-01`, `w-side-02`, `w-turn-02`) were dropped because the video cuts to a close-up before 5.2 s.
 
 ## Format notes
-- The first extraction was 4:5 (800×1024, from ASOS 1080×1350). W5 renders 9:16, so the skeletons (and their original clips) were cropped around the body to 576×1024 like `look-02`. In 24 of 26 the body stays inside the crop; `m-side-05` (first 9 frames) and `w-walk-01` (last 10 frames) touch the edge.
+- The first extraction was 4:5 (800×1024, from store B 1080×1350). W5 renders 9:16, so the skeletons (and their original clips) were cropped around the body to 576×1024 like `look-02`. In 24 of 26 the body stays inside the crop; `m-side-05` (first 9 frames) and `w-walk-01` (last 10 frames) touch the edge.
 - Frame 0 of `pose.mp4` is the pose of the first frame in W5.
 
 ## Known skeleton weak spots

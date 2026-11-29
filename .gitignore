@@ -34,3 +34,4 @@ desktop.ini
 03_references/**/keypoints/
 03_references/**/prescreen*/
 03_references/**/cuts/
+02_library/**/*.local.*

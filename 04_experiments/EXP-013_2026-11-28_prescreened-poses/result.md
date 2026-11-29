@@ -3,13 +3,13 @@
 Videos: `output/motion/video/<product>__<pose>/s<frame0 seed>-v20261121/`. Review page (local): `output/motion/video/EXP-013_review.html`; motion sheets (skeleton | original | 3 products): `EXP-013_motion_<pose>.jpg`. Per-run verdicts: `runs.csv`.
 
 ## Result (two checks; the user's is final)
-| Pose | caramel | navy polo | FARM | Decision |
+| Pose | caramel | navy polo | store A | Decision |
 |---|---|---|---|---|
 | `w-shift-02` (4.5 s) | FAIL: bag floats, the hand goes to it | PASS | FAIL: same | **approved, products with free hands only** |
 | `w-shift-03` (4.7 s) | PASS | FAIL: invented black wristband (first frame) | PASS | **approved** (the navy failure came from the first-frame candidates, not from the pose) |
 | `m-shift-01` (4.7 s) | PASS | PASS | PASS | **approved** |
 
-The motion follows the skeleton in all 9 videos (including the 3/4 turn of the head and shoulders at the end of the Zalando poses). No extra hands, no painted lines, no garment swaps.
+The motion follows the skeleton in all 9 videos (including the 3/4 turn of the head and shoulders at the end of the store C poses). No extra hands, no painted lines, no garment swaps.
 
 **3 new approved poses** (goal: ≥ 2). Approved list: `look-02`, `w-side-05`, `w-side-04`*, `w-shift-02`*, `w-shift-03`, `m-shift-01` (* = products with free hands only).
 

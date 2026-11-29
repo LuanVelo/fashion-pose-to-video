@@ -1,0 +1,8 @@
+{
+  "product": "dense-print-set",
+  "image": "front.png, local only: IN/motion/products/dense-print-set_front.png (third-party photo, never versioned)",
+  "source": "third-party e-commerce photo, internal test use only; real name and URL in the local file 02_library/products/_sources.local.csv (not versioned)",
+  "risk_factor": "dense multicolor print (skirt + blouse), long sleeves",
+  "status": "EXP-014 product sweep",
+  "holds_object": false
+}

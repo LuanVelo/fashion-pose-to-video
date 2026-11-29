@@ -12,18 +12,18 @@
 - Prep: 3 products × 5 poses reframed (keypoint mode); overlays checked.
 
 ## Runs
-3 products (caramel, navy polo, FARM) × 5 poses × 6 first-frame candidates → one chosen per pair (zoom review) → 1 video seed (20261121) = 15 videos (~55 min). Second seed later, only for the poses that pass.
+3 products (caramel, navy polo, store A) × 5 poses × 6 first-frame candidates → one chosen per pair (zoom review) → 1 video seed (20261121) = 15 videos (~55 min). Second seed later, only for the poses that pass.
 
 ## Pass criteria
 As in EXP-009 (detail sheets at native resolution: hands, feet, sleeves, accessories, print, painted lines, extra parts; follows the skeleton). A pose is **validated** when its 3 videos pass; the user confirms.
 
 ## Chosen first frames (Claude's zoom review of the 6 candidates per pair)
-| Pose | caramel | navy polo | FARM | Rejected (examples) |
+| Pose | caramel | navy polo | store A | Rejected (examples) |
 |---|---|---|---|---|
-| `m-side-04` (crossed arms) | s4 | s3 | s3 | long-sleeve on caramel (s2), a pen / raffia in the second hand (s20261121), finger pointing (navy s4); the crossed-arm pose conflicts with the bag hand of caramel and FARM |
+| `m-side-04` (crossed arms) | s4 | s3 | s3 | long-sleeve on caramel (s2), a pen / raffia in the second hand (s20261121), finger pointing (navy s4); the crossed-arm pose conflicts with the bag hand of caramel and store A |
 | `w-side-05` | s3 | s4 | s4 | black cuff / cut-out sleeve / extra shoe / long sleeves (navy s1, s3, s20261121) |
-| `w-walk-01` | s3 | s2 | s1 | bag on the shoulder + pocket (caramel s1), beige sleeve (caramel s5), duplicated arm (FARM s2, s4) |
-| `w-side-04` | s2 | s4 | s1 | extra shoe (navy s2, s3, s5, s20261121), long sleeves (navy s20261121), extra watch (FARM s5) |
+| `w-walk-01` | s3 | s2 | s1 | bag on the shoulder + pocket (caramel s1), beige sleeve (caramel s5), duplicated arm (store A s2, s4) |
+| `w-side-04` | s2 | s4 | s1 | extra shoe (navy s2, s3, s5, s20261121), long sleeves (navy s20261121), extra watch (store A s5) |
 | `m-side-05` | s2 | s4 | s4 | extra crossed shoe (caramel s1, s20261121), long sleeves (navy s20261121) |
 
 ## User observation during the run (2026-11-28)

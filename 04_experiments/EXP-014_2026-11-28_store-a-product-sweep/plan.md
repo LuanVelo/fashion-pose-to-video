@@ -1,9 +1,9 @@
-# EXP-014 — FARM product sweep: each approved pose × a random group of products
+# EXP-014 — store A product sweep: each approved pose × a random group of products
 
-**Requested by the user on 2026-11-28:** take 5–10 FARM products (full-body photo required), run every approved pose, one pose per phase with its own review. Goal: find edge cases and measure how often each pose (and the model) gets it right.
+**Requested by the user on 2026-11-28:** take 5–10 store A products (full-body photo required), run every approved pose, one pose per phase with its own review. Goal: find edge cases and measure how often each pose (and the model) gets it right.
 
 ## 1. Products (before any generation)
-- Source: farmrio.com.br product pages, browsed in the built-in browser (read only: no login, no cart, no forms; a CAPTCHA or bot wall stops the step).
+- Source: (store site) product pages, browsed in the built-in browser (read only: no login, no cart, no forms; a CAPTCHA or bot wall stops the step).
 - Pick **8 products**: random from the women's catalog listings, then completed by hand so the group covers the known risk factors, one per product at least:
   | Risk factor | Why |
   |---|---|
@@ -16,7 +16,7 @@
   | object in the hand (bag) | hand-movement rule (EXP-011/013) |
   | hat or head accessory | head-turn bias (EXP-013) |
 - Required: **front, full body, head to feet, one person, plain background**. Photos where the feet or head are cut are skipped.
-- **Download asks first** (list of files, source, approx. size). Images stay local (`IN/motion/products/farm-<slug>_front.png`, `02_library/products/<slug>/meta.json` with the product name and URL; images never in the repo).
+- **Download asks first** (list of files, source, approx. size). Images stay local (`IN/motion/products/store A-<slug>_front.png`, `02_library/products/<slug>/meta.json` with the product name and URL; images never in the repo).
 - `run_product.py prep` for every product × the 6 poses; overlays checked (reframing cut).
 
 ## 2. Phases (one pose per phase, then review, then the next)

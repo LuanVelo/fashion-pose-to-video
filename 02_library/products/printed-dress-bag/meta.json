@@ -1,0 +1,8 @@
+{
+  "product": "printed-dress-bag",
+  "image": "front.png, local only: IN/motion/products/printed-dress-bag_front.png (third-party photo, never versioned)",
+  "source": "third-party e-commerce photo, internal test use only; real name and URL in the local file 02_library/products/_sources.local.csv (not versioned)",
+  "risk_factor": "printed long dress; bag in the hand (hand-movement rule)",
+  "status": "EXP-014 product sweep",
+  "holds_object": true
+}

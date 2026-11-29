@@ -12,7 +12,7 @@ Usage (ComfyUI's Python):
   python -I -X utf8 reframe_product.py <product image> <pose.mp4> <out.png> [<overlay.jpg>] [--size=1088x1920]
       [--kp-product=<product keypoints.json> --kp-pose=<pose keypoints.json>]
   Keypoint mode (pose_keypoints.py extract on the photo and on the pose clip) matches the eye line and the ankles
-  instead of the silhouette, so a hat, hair volume or shoes do not shift the match (added 2026-11-28, Farm cap).
+  instead of the silhouette, so a hat, hair volume or shoes do not shift the match (added 2026-11-28, store A cap).
 """
 import sys
 import json

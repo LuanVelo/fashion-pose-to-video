@@ -1,0 +1,49 @@
+pose,product,claude_verdict,user_verdict,note
+look-02,white-long-dress,PARTIAL,PASS,Movimento ok. Do meio para o fim o tecido fica meio transparente (silhueta das pernas); laço da sandália muda um pouco.
+look-02,floral-mini-dress,PARTIAL,PASS,Roupa e estampa perfeitas; a partir do quadro ~48 a rasteira vira sandália de salto (troca de calçado).
+look-02,dense-print-set,PASS,PASS,"Estampa densa mantida do início ao fim (frente e saia), tênis ok, mãos ok. Sorriso vira expressão neutra (natural)."
+look-02,printed-trousers-jacket,PASS,PASS,"Jaqueta, camisa, calça e sandálias mantidas; a estampa da calça se redesenha um pouco ao longo do vídeo (flores mudam de lugar)."
+look-02,black-jumpsuit,FAIL,PASS,"Troca de roupa: o macacão pantalona vira vestido longo (~36–108, as pernas somem numa saia); rasteira vira salto (~48)."
+look-02,printed-dress-bag,PARTIAL,PASS,"Vestido e estampa ok; a bolsa de palha muda de desenho (sol some/volta, franja) ao longo do vídeo."
+look-02,red-pleated-dress,PASS,PASS,"Vestido, red pleated, colar e sandálias de amarrar mantidos; movimento ok."
+look-02,striped-knit-dress,PASS,PASS,"Listras de tricô mantidas, sem linhas pintadas do esqueleto (foto de baixa resolução e ainda assim ok)."
+w-side-05,white-long-dress,PASS,PASS,Segue a virada para 3/4 com a mão no quadril.
+w-side-05,floral-mini-dress,PASS,PASS,Segue a virada para 3/4 com a mão no quadril. 1º quadro: só 1 de 12 candidatos sem pé a mais (s6).
+w-side-05,dense-print-set,PASS,PASS,Segue a virada para 3/4 com a mão no quadril.
+w-side-05,printed-trousers-jacket,PASS,PASS,Segue a virada para 3/4 com a mão no quadril. 1º quadro: pé a mais na maioria dos candidatos; s8 limpo.
+w-side-05,black-jumpsuit,PASS,PASS,Segue a virada para 3/4 com a mão no quadril. 1º quadro: pé a mais na maioria; s10 limpo. Macacão mantido (não virou vestido nesta pose).
+w-side-05,printed-dress-bag,PASS,PASS,Segue a virada para 3/4 com a mão no quadril. Bolsa acompanha a mão no quadril.
+w-side-05,red-pleated-dress,PASS,PASS,Segue a virada para 3/4 com a mão no quadril.
+w-side-05,striped-knit-dress,PASS,PASS,Segue a virada para 3/4 com a mão no quadril. 1º quadro: pé a mais em quase todos; s6.
+w-shift-03,white-long-dress,PASS,PASS,Segue a virada para 3/4; primeiro quadro limpo de primeira (pose neutra).
+w-shift-03,floral-mini-dress,PASS,PASS,Segue a virada para 3/4; primeiro quadro limpo de primeira (pose neutra).
+w-shift-03,dense-print-set,PASS,PASS,Segue a virada para 3/4; primeiro quadro limpo de primeira (pose neutra).
+w-shift-03,printed-trousers-jacket,PASS,PASS,Segue a virada para 3/4; primeiro quadro limpo de primeira (pose neutra).
+w-shift-03,black-jumpsuit,PASS,PASS,Segue a pose; na virada (~75–100) as pernas da pantalona se juntam e parece vestido — ver no vídeo.
+w-shift-03,printed-dress-bag,PASS,PASS,Segue a virada para 3/4; primeiro quadro limpo de primeira (pose neutra).
+w-shift-03,red-pleated-dress,PASS,PASS,Segue a virada para 3/4; primeiro quadro limpo de primeira (pose neutra).
+w-shift-03,striped-knit-dress,PASS,PASS,Segue a virada para 3/4; primeiro quadro limpo de primeira (pose neutra).
+m-shift-01,white-long-dress,PASS,PASS,Segue a virada para 3/4 e volta; primeiro quadro limpo de primeira.
+m-shift-01,floral-mini-dress,PASS,PASS,Segue a virada para 3/4 e volta; primeiro quadro limpo de primeira.
+m-shift-01,dense-print-set,PASS,PASS,Segue a virada para 3/4 e volta; primeiro quadro limpo de primeira.
+m-shift-01,printed-trousers-jacket,PASS,PASS,Segue a virada para 3/4 e volta; primeiro quadro limpo de primeira.
+m-shift-01,black-jumpsuit,PASS,PASS,Segue a pose; pantalona mantida (pernas separadas visíveis durante a virada).
+m-shift-01,printed-dress-bag,PASS,PASS,Segue a virada para 3/4 e volta; primeiro quadro limpo de primeira.
+m-shift-01,red-pleated-dress,PASS,PASS,Segue a virada para 3/4 e volta; primeiro quadro limpo de primeira.
+m-shift-01,striped-knit-dress,PASS,PASS,Segue a virada para 3/4 e volta; primeiro quadro limpo de primeira.
+w-side-04,white-long-dress,PASS,PASS,"Segue as mãos na cintura e a volta; vídeo de 4,2 s (pose cortada)."
+w-side-04,floral-mini-dress,PASS,PASS,"Segue as mãos na cintura e a volta; vídeo de 4,2 s (pose cortada)."
+w-side-04,dense-print-set,PASS,PASS,"Segue as mãos na cintura e a volta; vídeo de 4,2 s (pose cortada)."
+w-side-04,printed-trousers-jacket,PASS,PASS,"Segue as mãos na cintura e a volta; vídeo de 4,2 s (pose cortada)."
+w-side-04,black-jumpsuit,PASS,PASS,"Segue a pose; com as mãos na cintura a pantalona fica parecida com saia longa (~50–75), depois as pernas voltam."
+w-side-04,printed-dress-bag,PARTIAL,FAIL,Bolsa SOME quando as mãos vão à cintura e não volta (esperado: produto com bolsa + pose com as mãos no corpo = erro do pedido).
+w-side-04,red-pleated-dress,PASS,PASS,"Segue as mãos na cintura e a volta; vídeo de 4,2 s (pose cortada)."
+w-side-04,striped-knit-dress,PASS,PASS,"Segue as mãos na cintura e a volta; vídeo de 4,2 s (pose cortada)."
+w-shift-02,white-long-dress,PASS,PASS,"Mão no peito no início, depois solta; 2 mãos conferidas no 1º quadro (zoom)."
+w-shift-02,floral-mini-dress,PASS,PASS,"Mão no peito no início, depois solta; 2 mãos conferidas no 1º quadro (zoom)."
+w-shift-02,dense-print-set,PASS,PASS,"Refeito com s3 (1ª tentativa s1 tinha mão a mais, pega pelo usuário). Mão no peito e depois solta, 2 mãos em todos os quadros."
+w-shift-02,printed-trousers-jacket,PASS,PASS,"Mão no peito no início, depois solta; 2 mãos conferidas no 1º quadro (zoom)."
+w-shift-02,black-jumpsuit,PASS,PASS,"Mão no peito no início, depois solta; 2 mãos conferidas no 1º quadro (zoom)."
+w-shift-02,printed-dress-bag,FAIL,FAIL,Mão a mais no 1º quadro: a mão da bolsa ficou embaixo e o modelo desenhou outra no peito (conflito bolsa × mão no peito; esperado pela regra).
+w-shift-02,red-pleated-dress,PASS,PASS,"Mão no peito no início, depois solta; 2 mãos conferidas no 1º quadro (zoom)."
+w-shift-02,striped-knit-dress,PASS,PASS,"Mão no peito no início, depois solta; 2 mãos conferidas no 1º quadro (zoom)."

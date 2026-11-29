@@ -4,7 +4,8 @@ One line per decision: date, decision, why, where it is detailed. Newest on top.
 
 | Date | Decision | Why | Details |
 |---|---|---|---|
-| 2026-11-28 | Product holding an object (bag) + pose that needs free hands → the flow warns (`run_product.py` prep/frame0/video, review card); not a pose or generation failure | object vanished in `w-side-04` × Mangabeira (user, EXP-014) | product `meta.json` `holds_object`, pose `catalog.csv` `free_hands_only` |
+| 2026-11-29 | No brand, store, product name/code or store URL in the public repo: aliases only (store A/B/C, descriptive product slugs, `src-…`); real names in the local gitignored `_sources.local.csv`; git history not rewritten | naming third-party brands/products could become a problem; repo stays public (user) | CHANGELOG #89 |
+| 2026-11-28 | Product holding an object (bag) + pose that needs free hands → the flow warns (`run_product.py` prep/frame0/video, review card); not a pose or generation failure | object vanished in `w-side-04` × printed dress (bag) (user, EXP-014) | product `meta.json` `holds_object`, pose `catalog.csv` `free_hands_only` |
 | 2026-11-28 | Approved poses: `look-02`, `w-side-05`, `w-side-04`*, `w-shift-02`*, `w-shift-03`, `m-shift-01` (* products with free hands only) | EXP-009…013, user review | catalog.csv, CHANGELOG #85 |
 | 2026-11-28 | A cap/hat that changes when the head turns is accepted (model bias; side/back references are out of scope) | user | EXP-013 |
 | 2026-11-28 | Poses of ~4.5-5 s are accepted (video length follows the pose); new poses come from the keypoint pre-screen | most sources turn before 5.2 s | EXP-012 |
@@ -21,6 +22,6 @@ One line per decision: date, decision, why, where it is detailed. Newest on top.
 | 2026-11-27 | Pose skeletons are 9:16 (576×1024) like `look-02` | W5 renders 9:16; 4:5 skeletons were stretched | CHANGELOG #69 |
 | 2026-11-27 | Use only the 5.2 s clips for now; 3 s clips kept apart | do not change the W1 → W5 flow while testing | CHANGELOG #67 |
 | 2026-11-27 | Pose skeletons may be public; e-commerce originals never | originals are third-party | CHANGELOG #67, #68 |
-| 2026-11-27 | Pose sources: fashion e-commerce (ASOS, Zalando) instead of stock video | stock video poses were not catalog-like | CHANGELOG #67 |
+| 2026-11-27 | Pose sources: fashion e-commerce (store B, store C) instead of stock video | stock video poses were not catalog-like | CHANGELOG #67 |
 | 2026-11-22 | Production stays 100% local, native ComfyUI nodes only, no custom nodes | project goal phase 1 | CLAUDE.md |
 | 2026-11-21 | A workflow change = a new version file; nothing overwritten | traceability | CHANGELOG (versioning rule) |

@@ -3,13 +3,13 @@
 Videos: `output/motion/video/<product>__<pose>/s<frame0 seed>-v20261121/` (video, `report.mp4`, `detail_sheet.jpg`). Review page (local): `output/motion/video/EXP-010_review.html`. Per-run verdicts: `runs.csv`.
 
 ## Verdicts (two checks: Claude first, then the user; the user's verdict is final)
-| Pose | caramel | navy polo | FARM | Decision |
+| Pose | caramel | navy polo | store A | Decision |
 |---|---|---|---|---|
 | `w-side-05` | PASS | PASS | PASS | **validated** (3/3) |
 | `w-side-04` | FAIL | FAIL | FAIL | does not follow the turn at the end → **re-cut the clip before the turn** and test again |
 | `m-side-05` | partial (bag disappears) | FAIL (face defect) | partial (bag disappears) | partial; keep as a candidate |
 | `m-side-04` | FAIL | FAIL | FAIL | **three hands at frame 0** in all three (crossed arms) → **isolated**, to be solved later as its own case |
-| `w-walk-01` | FAIL | FAIL | FAIL | does not follow the motion at all (FARM: the bag floats alone at the start) → **rejected** |
+| `w-walk-01` | FAIL | FAIL | FAIL | does not follow the motion at all (store A: the bag floats alone at the start) → **rejected** |
 
 **1 pose validated out of 5.** No painted lines and no garment swaps in the 15 videos.
 

@@ -1,0 +1,8 @@
+{
+  "product": "printed-trousers-jacket",
+  "image": "front.png, local only: IN/motion/products/printed-trousers-jacket_front.png (third-party photo, never versioned)",
+  "source": "third-party e-commerce photo, internal test use only; real name and URL in the local file 02_library/products/_sources.local.csv (not versioned)",
+  "risk_factor": "printed trousers + white long-sleeve shirt; light garment",
+  "status": "EXP-014 product sweep",
+  "holds_object": false
+}

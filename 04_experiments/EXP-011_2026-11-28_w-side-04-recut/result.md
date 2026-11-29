@@ -9,7 +9,7 @@ Videos: `output/motion/video/<product>__w-side-04/s<frame0 seed>-v20261121-recut
 |---|---|---|
 | navy polo | PASS | PASS |
 | caramel (tote in the hand) | partial: the bag floats in the air ~60–72 when both hands go to the hips | accepted |
-| FARM (raffia bag in the hand) | partial: the bag changes shape ~48–84 | accepted |
+| store A (raffia bag in the hand) | partial: the bag changes shape ~48–84 | accepted |
 
 ## Decision (user, 2026-11-28)
 "A mão ir ao corpo e segurar a bolsa é impossível de fato… vamos assumir que esse problema não é da geração mas do pedido em si." A pose that puts both hands on the body cannot also hold a bag: this is a mismatch between the product photo and the skeleton, not a generation defect. **`w-side-04` is validated** (with the cut) for products whose hands are free; poses with both hands on the body are not matched with products that carry an object in the hand.
