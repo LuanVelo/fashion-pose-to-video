@@ -228,5 +228,3 @@ One folder per job, numbered in the order of the work (since 2026-11-27, `CHANGE
 - **Models:** download them from the links above.
 - **Reference videos** (`03_references/`): third-party content, not versioned. That includes the e-commerce clips behind the pose catalog: only their skeletons are published.
 - **ComfyUI outputs**, apart from the examples in `docs/media/`.
-
-The project was built with the help of [Claude Code](https://claude.com/claude-code). `CLAUDE.md` holds the briefing the assistant works from.

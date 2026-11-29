@@ -11,6 +11,11 @@ Path abbreviations:
 
 ---
 
+## 2026-11-29 — #91 Post-process colour match (TEST) + README last line removed
+**New `01_pipeline/scripts/color_match.py`** (requested by the user: fix the darkening on videos already generated, without regenerating). Writes a new file next to the video (original untouched, audio copied). Default mode `white`: per-channel gain from the 90th percentile (background, light fabric) to the chosen first frame's, smoothed over 12 frames; blacks stay black. Mode `levels` (2–98 percentile map) tested first and rejected: it lifted the shadows and turned dark hair reddish.
+**Test, one video** (`white-long-dress__look-02/s1-v20261121`): luminance mid/end 196 → 218 (first frame 228; video frame 0 221), no colour cast; side-by-side `compare_original_vs_colormatch.mp4` + `compare_frames_colormatch.jpg` in the run folder. Waiting for the user's verdict before applying to other videos.
+**README:** last line (built with Claude Code) removed (user).
+
 ## 2026-11-29 — #90 README rewritten around the product + technical guide
 **Requested by the user:** the README should explain what the project is (tech on top) and not dwell on bugs; a technical guide with every stage, model, ComfyUI node and setting, as a text + visual tutorial.
 **README:** new structure: what it does (input / output / hardware / stack / models), how it works (diagram + 5 steps), pose library, results (EXP-014), quick start, requirements, models, layout, **Documentation** (technical guide, troubleshooting with the documented solutions, experiments, decisions, changelog). The speed history, bug notes and lessons moved out of the README (they live in the guide, the troubleshooting guide and the CHANGELOG).
