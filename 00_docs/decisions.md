@@ -4,6 +4,7 @@ One line per decision: date, decision, why, where it is detailed. Newest on top.
 
 | Date | Decision | Why | Details |
 |---|---|---|---|
+| 2026-11-28 | Product holding an object (bag) + pose that needs free hands → the flow warns (`run_product.py` prep/frame0/video, review card); not a pose or generation failure | object vanished in `w-side-04` × Mangabeira (user, EXP-014) | product `meta.json` `holds_object`, pose `catalog.csv` `free_hands_only` |
 | 2026-11-28 | Approved poses: `look-02`, `w-side-05`, `w-side-04`*, `w-shift-02`*, `w-shift-03`, `m-shift-01` (* products with free hands only) | EXP-009…013, user review | catalog.csv, CHANGELOG #85 |
 | 2026-11-28 | A cap/hat that changes when the head turns is accepted (model bias; side/back references are out of scope) | user | EXP-013 |
 | 2026-11-28 | Poses of ~4.5-5 s are accepted (video length follows the pose); new poses come from the keypoint pre-screen | most sources turn before 5.2 s | EXP-012 |
