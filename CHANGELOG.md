@@ -11,6 +11,9 @@ Path abbreviations:
 
 ---
 
+## 2026-11-29 — #92 Colour match tested on 4 more videos (not applied)
+`color_match.py` (white mode) on 4 random videos: `white-long-dress__w-side-04` 213 → 221 (still 226), `floral-mini-dress__w-side-04` 206 → 218 (221), `printed-tee-light-jeans__m-side-04` 199 → 220 (228), `dense-print-set__w-side-05` 181 → 195 (196); no colour cast, blacks kept. Comparisons `compare_original_still_corrected.mp4` (original | still | corrected) in each run folder. User: not applied to the other videos yet; not part of the flow yet.
+
 ## 2026-11-29 — #91 Post-process colour match (TEST) + README last line removed
 **New `01_pipeline/scripts/color_match.py`** (requested by the user: fix the darkening on videos already generated, without regenerating). Writes a new file next to the video (original untouched, audio copied). Default mode `white`: per-channel gain from the 90th percentile (background, light fabric) to the chosen first frame's, smoothed over 12 frames; blacks stay black. Mode `levels` (2–98 percentile map) tested first and rejected: it lifted the shadows and turned dark hair reddish.
 **Test, one video** (`white-long-dress__look-02/s1-v20261121`): luminance mid/end 196 → 218 (first frame 228; video frame 0 221), no colour cast; side-by-side `compare_original_vs_colormatch.mp4` + `compare_frames_colormatch.jpg` in the run folder. Waiting for the user's verdict before applying to other videos.
