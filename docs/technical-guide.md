@@ -1,6 +1,6 @@
 # Technical guide
 
-How the pipeline works, stage by stage: what goes in, which models run, which ComfyUI nodes do the work, the settings and why they were chosen, and how the scripts tie it together. Read it top to bottom once; after that, use the [settings reference](#9-settings-reference) and the [troubleshooting guide](../00_docs/troubleshooting.md).
+How the pipeline works, stage by stage: what goes in, which models run, which ComfyUI nodes do the work, the settings and why they were chosen, and how the scripts tie it together. Read it top to bottom once; after that, use the [settings reference](#10-settings-reference) and the [troubleshooting guide](../00_docs/troubleshooting.md).
 
 **Contents**
 1. [The idea](#1-the-idea)
@@ -11,12 +11,13 @@ How the pipeline works, stage by stage: what goes in, which models run, which Co
 6. [Stage 2a · First frame](#6-stage-2a--first-frame-w5_frame0_v21)
 7. [Stage 2b · Video](#7-stage-2b--video-w5_video_v21)
 8. [Stage 3 · Upscale](#8-stage-3--upscale-w6_upscale_v3)
-9. [Settings reference](#9-settings-reference)
-10. [Automation: `run_product.py`](#10-automation-run_productpy)
-11. [Quality control](#11-quality-control)
-12. [Design decisions](#12-design-decisions-and-why)
-13. [Performance](#13-performance)
-14. [Models and licences](#14-models-and-licences)
+9. [Stage 4 · Colour match](#9-stage-4--colour-match-color_matchpy)
+10. [Settings reference](#10-settings-reference)
+11. [Automation: `run_product.py`](#11-automation-run_productpy)
+12. [Quality control](#12-quality-control)
+13. [Design decisions](#13-design-decisions-and-why)
+14. [Performance](#14-performance)
+15. [Models and licences](#15-models-and-licences)
 
 ---
 
@@ -56,9 +57,9 @@ flowchart TB
         RF --> V
         L --> V
     end
-    subgraph S3["Stage 3 · Delivery"]
-        V --> UP["W6 · RelayVSR x2<br/>→ 1080×1920"]
-        UP --> CM["Colour match<br/>to frame 0"]
+    subgraph S3["Stages 3–4 · Delivery"]
+        V --> UP["3 · W6 · RelayVSR x2<br/>→ 1080×1920"]
+        UP --> CM["4 · Colour match<br/>to the video's frame 0"]
         V --> QA["Report + review<br/>product · original · skeleton · generated"]
     end
 ```
@@ -268,13 +269,36 @@ The upscale sharpens face, hair and fabric and delivers the 1080×1920 size plat
 
 ![Generated (896×1600) vs upscaled, zoom](media/upscale_zoom_v16.jpg)
 
-### Colour match (post-process after W6, EXP-015)
+---
 
-The video's frame 0 matches the chosen still, then the video model drifts slowly darker (about −10 levels of 255 by the middle, product-dependent) with a small white-balance shift. `color_match.py --mode=bg` (default; batch `color_batch.py <tag>`) computes, for every frame and colour channel, the gain that brings the **background** (left/right 12 % strips + top 6 %, only pixels close to the frame-0 background colour, so arms and hair are ignored) back to the background of frame 0, smooths it over 12 frames and applies it to the whole frame. Result on 48 videos: background gap −10.3 → −1.6 levels, white balance kept, no cast on skin or garments. Output `video_1080x1920_color_v2.mp4` next to the upscaled file. An earlier variant matched the whole frame's 90th percentile to the still: it fixed only half of the gap and warmed the white balance (not used).
+## 9. Stage 4 · Colour match (`color_match.py`)
+
+**Why.** The first frame of the video matches the chosen still, then the video model drifts slowly darker (on 48 videos: background −10, person −11 levels of 255 by the middle of the clip, product-dependent) with a small white-balance shift. Nothing is regenerated: the fix is a post-process on the upscaled file (EXP-015, approved).
+
+**How.** A Python script (PyAV + NumPy, CPU only, no ComfyUI, no AI model):
+
+1. Decode the video into frames (arrays of RGB values, 0–255).
+2. In every frame, take the **background**: left and right strips (12 % of the width each) and a top strip (6 % of the height), keeping only pixels close to the frame-0 background colour (within 45 levels per channel), so arms and hair that enter the strips are ignored.
+3. Per colour channel, gain = background mean of frame 0 ÷ background mean of this frame (frame 0 gives 1.00; mid-clip typically 1.05–1.10).
+4. Smooth the gains over 12 frames (half a second), so the correction follows the slow drift and never flickers.
+5. Multiply every pixel of the frame by its channel gain (values above 255 are clipped). A different gain per channel also brings the white balance back.
+6. Re-encode H.264 (crf 14) and copy the audio unchanged → `video_1080x1920_color_v2.mp4` next to the upscaled file, which is kept.
+
+**What changes:** only the colour values of the pixels (a multiplication per channel). Resolution, frame count, fps, audio, shapes, motion and faces are unchanged; nothing moves or is invented. The only side effect is one more H.264 encode, not visible at crf 14.
+
+| Setting | Value |
+|---|---|
+| Command | `color_batch.py <tag>` (all videos of a batch) or `color_match.py <video> <video> <out> --mode=bg` (one) |
+| Reference | the video's own frame 0 (not the still) |
+| Background region | left/right 12 % + top 6 %, tolerance 45 levels (`BG_TOL`) |
+| Smoothing | 12 frames |
+| Time | seconds per video (CPU) |
+
+**Result (48 videos):** background gap to frame 0 −10.3 → −1.6 levels (worst 2.7), white balance within ±0.01, no cast on skin or garments. The first attempt (whole-frame 90th percentile matched to the still) fixed only half of the gap and warmed the image; it is kept as `--mode=white` for reference. Limit: the background is the ruler, so if the person drifts more than the background (low-motion poses) that extra part stays.
 
 ---
 
-## 9. Settings reference
+## 10. Settings reference
 
 | | Stage 0 · W1 | Stage 2a · first frame | Stage 2b · video | Stage 3 · W6 |
 |---|---|---|---|---|
@@ -289,9 +313,11 @@ The video's frame 0 matches the chosen still, then the video model drifts slowly
 | Seed | — | 6 candidates (20261121, 1…5) | 20261121 | 42 |
 | Time | ~40 s per pose | ~5 s per candidate | ~3.5 min | ~1 min |
 
+Stage 4 (colour match) has no model: see [its section](#9-stage-4--colour-match-color_matchpy) for its settings.
+
 ---
 
-## 10. Automation: `run_product.py`
+## 11. Automation: `run_product.py`
 
 The flow is a few commands, run with ComfyUI's Python while ComfyUI is open:
 
@@ -319,7 +345,7 @@ For a batch of products × poses, `progress_page.py <plan.json> <out.html> --loo
 
 ---
 
-## 11. Quality control
+## 12. Quality control
 
 Every generated video gets a report and a two-step review: a first check against the detail sheets and the skeleton, then a person's final verdict.
 
@@ -335,7 +361,7 @@ Judge at normal playback speed: small redraws that only show on a still are not 
 
 ---
 
-## 12. Design decisions and why
+## 13. Design decisions and why
 
 | Decision | Reason |
 |---|---|
@@ -355,7 +381,7 @@ Judge at normal playback speed: small redraws that only show on a still are not 
 
 ---
 
-## 13. Performance
+## 14. Performance
 
 RTX 4090, one product × one pose, models already in cache:
 
@@ -366,6 +392,7 @@ RTX 4090, one product × one pose, models already in cache:
 | video | ~3.5 min |
 | reports | ~20 s |
 | upscale | ~1 min |
+| colour match | seconds (CPU) |
 | **total per video** | **~5 min** (+ the human choice of the first frame) |
 
 How the video went from ~27 min to ~3.5 min: turbo LoRA (20 → 8 steps), native INT8 attention (~2×), block-sparse attention (~20 s), distilled first frame (3 min → 5 s).
@@ -374,7 +401,7 @@ How the video went from ~27 min to ~3.5 min: turbo LoRA (20 → 8 steps), native
 
 ---
 
-## 14. Models and licences
+## 15. Models and licences
 
 The full download table with links is in the [README](../README.md#models-download). Licences to keep in mind for commercial use:
 

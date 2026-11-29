@@ -11,6 +11,9 @@ Path abbreviations:
 
 ---
 
+## 2026-11-29 — #98 Colour match registered as stage 4 of the flow
+User: register the colour correction as a new stage of the project. `docs/technical-guide.md`: new section **9. Stage 4 · Colour match** (why, the 6 steps of the script, what changes and what does not, settings, result, limit); sections 9–14 renumbered to 10–15 (TOC and anchors); architecture diagram "Stages 3–4 · Delivery"; performance row. `README.md`: diagram node + "How it works" step 6. `CLAUDE.md`: production flow item 4. No code change.
+
 ## 2026-11-29 — #97 Colour match approved: flow step after W6
 **User approved EXP-015 (B).** `color_match.py`: default mode is now `bg` (was `white`); in `bg` mode the first-frame argument is not read. **New `01_pipeline/scripts/color_batch.py <tag>`**: corrects every `OUT/motion/upscale/<tag>/*/video_1080x1920_*.mp4` → `video_1080x1920_color_v2.mp4` (skips done ones). Share folder `OUT/motion/share/EXP-014_store-a_1080_color/` (48 videos by pose, 290 MB, generated only). Docs: README quick start step 6, technical guide (colour match section + diagram), CLAUDE.md (open item closed, flow), troubleshooting (Fixed), `05_approvals/approvals.csv`, EXP-015 decision.
 

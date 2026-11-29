@@ -41,6 +41,7 @@ flowchart LR
     D --> E["Video<br/>MiniMax H3 + pose ControlNet<br/>~3.5 min"]
     L --> E
     E --> F["Upscale<br/>RelayVSR → 1080×1920"]
+    F --> G["Colour match<br/>to the video's first frame"]
 ```
 
 1. **Pose library.** Motion is extracted once from studio reference clips as a skeleton video (SDPose) and stored with its keypoints. New poses are found by scanning source videos automatically for frontal, in-frame, steady windows.
@@ -48,6 +49,7 @@ flowchart LR
 3. **First frame.** An image model makes the model, in the outfit of the photo, in the first pose of the skeleton. Six candidates take seconds; a person picks the best one.
 4. **Video.** A video model animates from that frame, following the skeleton with a pose ControlNet and keeping the product photo as a reference.
 5. **Upscale.** Super-resolution to 1080×1920.
+6. **Colour match.** Each frame's light and white balance are brought back to the video's own first frame, so the clip keeps the look of the chosen still from start to end.
 
 A few commands run it end to end ([`run_product.py`](01_pipeline/scripts/run_product.py)); every video also gets a side-by-side report for review. The [technical guide](docs/technical-guide.md) explains every stage, node and setting.
 
