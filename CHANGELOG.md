@@ -11,6 +11,9 @@ Path abbreviations:
 
 ---
 
+## 2026-11-29 — #88 Troubleshooting guide
+New `00_docs/troubleshooting.md` (requested by the user): every known problem as symptom → cause → fix, with status (fixed / workaround / rule / open) and evidence (CHANGELOG / EXP), grouped by garment, first frame, motion, face, poses, ComfyUI/speed and review pitfalls, plus a separate section of untested ideas. Linked from README (contents, results section, layout, "to find…" table) and CLAUDE.md.
+
 ## 2026-11-29 — #87 README brought up to date
 README: the pose library section (6 approved poses, free-hands rule and warning, pose pre-screen, video length follows the pose), EXP-014 result (46/48), step 5 (`frame0-batch`, count hands/feet, `normalize_pose.py`, `trim_pose.py`), product photo advice, new lessons (bag × hands-on-body pose, feet together × feet apart), repository layout (scripts, catalog statuses, product `meta.json`). CLAUDE.md: EXP-014 line.
 

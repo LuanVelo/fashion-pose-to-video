@@ -5,7 +5,7 @@ Project folder: `E:\dev\Fashion-pose-to-video` (replaces the old `E:\dev\Image S
 The user speaks Portuguese: talk to them in Portuguese. Everything in the repository (docs, code, workflow labels, CHANGELOG) is in English.
 
 ## Folder layout (since 2026-11-27, CHANGELOG #70)
-- `00_docs\` — `plans\` (current: `plan-2026-11-27-pose-catalog-and-inputs.md`, PT reading copy `.pt.md` not versioned), `research\`, `decisions.md` (one line per decision).
+- `00_docs\` — `plans\` (current: `plan-2026-11-27-pose-catalog-and-inputs.md`, PT reading copy `.pt.md` not versioned), `research\`, `decisions.md` (one line per decision), `troubleshooting.md` (known problem → cause → fix + untested ideas: **update it whenever a new problem or fix appears**).
 - `01_pipeline\workflows\` — all `build_*.py` + `*_api.json` together (builds import earlier versions); UI workflows in `ui\production\` (the 3), `ui\tools\` (W7), `ui\archive\` (old/tests).
 - `01_pipeline\scripts\` — `catalog.py`, `generation_report.py`, `generation_review.py`, `pose_compare_page.py`, `W4_*.py`, `convert_kandinsky_sr.py`.
 - `02_library\` — source of truth for inputs: `poses\` (skeletons + `catalog.csv` with status), `products\<product>\` (`meta.json`, description; images not versioned), `models\` (future).

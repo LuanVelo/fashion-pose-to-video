@@ -20,6 +20,7 @@ Generate short fashion catalog videos with motion transfer. The pipeline takes t
 - [Input and output folders](#input-and-output-folders)
 - [Base settings](#base-settings)
 - [Results and lessons learned](#results-and-lessons-learned)
+- [Troubleshooting](00_docs/troubleshooting.md): known problems, fixes and untested ideas
 - [Repository layout](#repository-layout)
 - [What is not in this repository](#what-is-not-in-this-repository)
 
@@ -258,6 +259,8 @@ The stage 1 prompt tells the model to copy the garment **only from image 1** and
 
 ## Results and lessons learned
 
+> **Something went wrong?** [`00_docs/troubleshooting.md`](00_docs/troubleshooting.md) lists every known problem (symptom → cause → fix, with its status and evidence) and the ideas not tested yet.
+
 The full log, with every change and the reason for it, is in [`CHANGELOG.md`](CHANGELOG.md).
 
 ### Cross-eyed or misplaced eyes → `end_percent 0.7`
@@ -339,7 +342,8 @@ One folder per job, numbered in the order of the work (since 2026-11-27, `CHANGE
 ├── 00_docs/                    what we think and decide
 │   ├── plans/                  plans (e.g. the pose catalog / inputs plan)
 │   ├── research/               research notes (e.g. the face problem, plan A/B/C)
-│   └── decisions.md            one line per decision: date, decision, why
+│   ├── decisions.md            one line per decision: date, decision, why
+│   └── troubleshooting.md      known problems → cause → fix, and untested ideas
 ├── 01_pipeline/                what runs
 │   ├── workflows/
 │   │   ├── build_*.py          API JSON generators (one per version; they import each other)
@@ -362,6 +366,7 @@ One folder per job, numbered in the order of the work (since 2026-11-27, `CHANGE
 |---|---|
 | what changed in the project | `CHANGELOG.md` |
 | why we decided something | `00_docs/decisions.md` |
+| how to fix a known problem | `00_docs/troubleshooting.md` |
 | what was tested and the result | `04_experiments/EXP-…/result.md` |
 | what is approved | `05_approvals/approvals.csv`, `02_library/poses/catalog.csv` |
 
