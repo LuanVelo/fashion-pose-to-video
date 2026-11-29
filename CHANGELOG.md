@@ -11,6 +11,11 @@ Path abbreviations:
 
 ---
 
+## 2026-11-29 — #95 Colour match applied to the 48 upscaled EXP-014 videos (partial result)
+**Requested by the user:** colour-correct the upscaled videos. `color_match.py` (white mode, unchanged) on each `OUT/motion/upscale/EXP-014/<name>/video_1080x1920_00001_.mp4` with its chosen first frame (`IN/motion/frame0/<name>__s<seed>.png`) → new `video_1080x1920_color.mp4` next to it (the upscaled file is kept).
+**New `01_pipeline/scripts/color_compare.py`:** original | chosen still | corrected, playing together, labelled, + mean luminance (still vs mid-to-end of both videos) → `compare_color.mp4` in each folder.
+**Measured (48 videos, luminance mid to end vs the still):** gap −11.9 → −6.8 levels on average (about half closed). 40 closer to the still, **8 slightly darker** (all 6 striped-knit-dress, black-jumpsuit and dense-print-set on w-side-04: −3 to −9 levels). The videos stay a little **warmer** than the still (the 90th-percentile gain does not fix white balance). Conclusion: the white-point gain is not enough on its own; matches the open item (#93). Not delivered as final; waiting for the user.
+
 ## 2026-11-29 — #94 Upscale of the 48 EXP-014 videos (W6 v3, no colour correction)
 **Requested by the user:** upscale first, colour later (the colour match will run on the final 1080×1920 files, so it also absorbs any tone shift from the upscaler; the colour method is still open, #93).
 **New `01_pipeline/scripts/upscale_batch.py <src folder> <tag>`:** copies each video to `IN/motion/upscale/<tag>/<name>.mp4` and queues `W6_upscale_v3_api.json` (overrides node 1 name, node 2 base folder, node 10 file) → `OUT/motion/upscale/<tag>/<name>/video_2x_*.mp4` (1792×3200) + `video_1080x1920_*.mp4`. Skips videos already done; the originals are untouched. Same W6 v3 graph, no new workflow version.
