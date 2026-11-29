@@ -27,4 +27,4 @@ Sheets: `OUT/motion/upscale/EXP-014/EXP-015_sheet_a.jpg`, `_b.jpg`; videos with 
 Hypothesis confirmed for the **background and the white balance**: the drift is global and slow, and a per-frame gain to the video's own frame 0, measured on the background, removes it (−10.3 → −1.6 levels, 48/48 within criterion), without the side effects of A. The **person** may still be slightly darker than frame 0 on poses with little motion; whether that is visible is the user's call (condition C, a person tone step, only with its own plan).
 
 ## Decision
-Waiting for the user's review (two-pass rule). If approved: share folder with B, `--mode=bg` after W6 in the flow.
+**Approved by the user (2026-11-29).** `--mode=bg` is the default of `color_match.py` and a flow step after W6 (`color_batch.py <tag>`). The 48 corrected videos: `OUT/motion/share/EXP-014_store-a_1080_color/` (by pose).

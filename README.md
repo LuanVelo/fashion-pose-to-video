@@ -91,7 +91,8 @@ Every test is documented as an experiment with a plan, runs and a result in [`04
    python -I -X utf8 01_pipeline/scripts/run_product.py frame0 <product> <pose> 6      # 6 first-frame candidates
    python -I -X utf8 01_pipeline/scripts/run_product.py video  <product> <pose> <seed> # video from the chosen one + report
    ```
-5. **Upscale** with `motion_W6_upscale_v3` (~1 min).
+5. **Upscale** with `motion_W6_upscale_v3` (~1 min; batch: `upscale_batch.py <folder> <tag>`).
+6. **Colour match** to the video's own first frame (removes the slow darkening of the video model, a few seconds per video): `python -I -X utf8 01_pipeline/scripts/color_batch.py <tag>`.
 
 Paths in the scripts point to `D:\Comfy-Desktop\ComfyUI-Shared\input|output`; change the `IN` / `OUT` constants to your install.
 

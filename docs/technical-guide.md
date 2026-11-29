@@ -58,6 +58,7 @@ flowchart TB
     end
     subgraph S3["Stage 3 · Delivery"]
         V --> UP["W6 · RelayVSR x2<br/>→ 1080×1920"]
+        UP --> CM["Colour match<br/>to frame 0"]
         V --> QA["Report + review<br/>product · original · skeleton · generated"]
     end
 ```
@@ -266,6 +267,10 @@ The motion sentence is deliberately **pose-neutral** ("follows the pose guide ex
 The upscale sharpens face, hair and fabric and delivers the 1080×1920 size platforms expect. It adds detail; it does not repair a generation defect, which is why quality is decided in stage 2.
 
 ![Generated (896×1600) vs upscaled, zoom](media/upscale_zoom_v16.jpg)
+
+### Colour match (post-process after W6, EXP-015)
+
+The video's frame 0 matches the chosen still, then the video model drifts slowly darker (about −10 levels of 255 by the middle, product-dependent) with a small white-balance shift. `color_match.py --mode=bg` (default; batch `color_batch.py <tag>`) computes, for every frame and colour channel, the gain that brings the **background** (left/right 12 % strips + top 6 %, only pixels close to the frame-0 background colour, so arms and hair are ignored) back to the background of frame 0, smooths it over 12 frames and applies it to the whole frame. Result on 48 videos: background gap −10.3 → −1.6 levels, white balance kept, no cast on skin or garments. Output `video_1080x1920_color_v2.mp4` next to the upscaled file. An earlier variant matched the whole frame's 90th percentile to the still: it fixed only half of the gap and warmed the white balance (not used).
 
 ---
 

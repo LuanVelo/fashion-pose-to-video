@@ -11,6 +11,9 @@ Path abbreviations:
 
 ---
 
+## 2026-11-29 — #97 Colour match approved: flow step after W6
+**User approved EXP-015 (B).** `color_match.py`: default mode is now `bg` (was `white`); in `bg` mode the first-frame argument is not read. **New `01_pipeline/scripts/color_batch.py <tag>`**: corrects every `OUT/motion/upscale/<tag>/*/video_1080x1920_*.mp4` → `video_1080x1920_color_v2.mp4` (skips done ones). Share folder `OUT/motion/share/EXP-014_store-a_1080_color/` (48 videos by pose, 290 MB, generated only). Docs: README quick start step 6, technical guide (colour match section + diagram), CLAUDE.md (open item closed, flow), troubleshooting (Fixed), `05_approvals/approvals.csv`, EXP-015 decision.
+
 ## 2026-11-29 — #96 EXP-015: colour drift corrected against the video's own frame 0 (waiting for the user)
 **Plan approved by the user.** Diagnosis: frame 0 of the video matches the still; the video then drifts darker (background −10, person −11 levels by the middle), white balance shifts slightly, product-dependent (~0 on the striped knit).
 **`color_match.py` new mode `bg`** (default stays `white`): per-channel gain that brings the background of each frame (border strips, pixels near the frame-0 background colour, `BG_TOL` 45) back to the background of the video's own frame 0, smoothed over 12 frames. **New `color_eval.py`**: N panels playing together (original | still | versions) + drift numbers against frame 0.

@@ -4,9 +4,9 @@ The W5 video drifts darker than the first frame it starts from (measured on 78 v
 about -19 mid/end, mostly the background). This applies a per-channel tone match to every frame:
 for each channel, the frame's 2nd and 98th percentiles are mapped linearly onto the reference's, the correction is
 smoothed over time (so it never flickers) and blended by --strength. The reference is the chosen first frame.
-Mode "white" (default): a per-channel GAIN only, from the bright end (90th percentile: background, light fabric),
+Mode "white": a per-channel GAIN only, from the bright end (90th percentile: background, light fabric),
 so whites come back to the first frame's level and blacks stay black (no lifted shadows, no colour cast on hair/skin).
-Mode "bg" (EXP-015): per-channel gain that brings the BACKGROUND of each frame (border strips, pixels close to the
+Mode "bg" (default, EXP-015, approved): per-channel gain that brings the BACKGROUND of each frame (border strips, pixels close to the
 frame-0 background colour) back to the background of the video's own frame 0 (frame 0 matches the still; the video
 then drifts darker). Fixes brightness and white-balance drift together; the first_frame argument is not used.
 Mode "levels": the 2nd-98th percentile linear map (stronger, but it lifts shadows and can tint dark areas).
@@ -22,7 +22,7 @@ import numpy as np
 from PIL import Image
 
 LO, HI = 2, 98
-MODE = "white"
+MODE = "bg"  # default since EXP-015 (approved 2026-11-29)
 BG_TOL = 45  # mode bg: a border pixel counts as background if every channel is within this of the frame-0 background colour
 
 
@@ -38,9 +38,10 @@ def main(src, ref_path, out, strength=1.0, smooth=12):
     frames = [f.to_ndarray(format="rgb24").astype(np.float32) for f in c.decode(vs)]
     c.close()
     H, W = frames[0].shape[:2]
-    ref = np.asarray(Image.open(ref_path).convert("RGB").resize((W, H), Image.LANCZOS), dtype=np.float32)
-    rlo, rhi = pct(ref)
-    rw = np.percentile(ref[::4, ::4].reshape(-1, 3), 90, axis=0)
+    if MODE != "bg":  # modes white/levels compare to the still; mode bg uses the video's own frame 0
+        ref = np.asarray(Image.open(ref_path).convert("RGB").resize((W, H), Image.LANCZOS), dtype=np.float32)
+        rlo, rhi = pct(ref)
+        rw = np.percentile(ref[::4, ::4].reshape(-1, 3), 90, axis=0)
     g, o = [], []
     if MODE == "bg":  # EXP-015: background of each frame back to the background of the video's own frame 0
         bw, bh = int(W * 0.12), int(H * 0.06)
@@ -104,5 +105,5 @@ def main(src, ref_path, out, strength=1.0, smooth=12):
 if __name__ == "__main__":
     opts = {a[2:].split("=")[0]: a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--")}
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    MODE = opts.get("mode", "white")
+    MODE = opts.get("mode", "bg")
     main(args[0], args[1], args[2], float(opts.get("strength", 1.0)), int(opts.get("smooth", 12)))
