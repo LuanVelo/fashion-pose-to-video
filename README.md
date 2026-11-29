@@ -82,7 +82,20 @@ Every workflow exists in three forms in this repo:
 
 **W5 v21 (2026-11-28, `CHANGELOG.md` #79): W5 split in two.** The first frame decides most defects (an extra hand, skeleton lines painted on the clothes, long sleeves instead of 3/4, extra accessories) and costs ~5 s, the video ~3.5 min. So W5 is now two workflows: several first-frame candidates are generated, a person chooses one, and only that one becomes a video. With the product photo reframed to the pose and the corrected video prompt, 10 of 12 test videos were clean (3 products × 2 poses × 2 seeds; the 2 others changed accessories seen from the back: turning poses need a back photo). The whole flow runs with [`run_product.py`](01_pipeline/scripts/run_product.py) `prep | frame0 | video`. Experiments: [`04_experiments/`](04_experiments/README.md) EXP-001…009.
 
-**Pose catalog: 26 skeletons, extracted but not validated.** [`02_library/poses/`](02_library/poses/) holds 26 skeletons (5.2 s, 124 frames, 24 fps, 576×1024: 20 women, 6 men; turns, profiles, hands, weight shift, walk) extracted with W1 v3 from studio product videos of fashion e-commerce stores. Only the skeletons are in the repo, not the original clips. **In W5 v20 most of them made the video change the garment** (the skeleton lines turn into stripes), depending on pose and product; see the catalog [README](02_library/poses/README.md) and the [validation plan](00_docs/plans/plan-2026-11-27-pose-catalog-and-inputs.md). `look-02` is still the only pose proven in production, with the caramel product.
+**Pose library: 6 approved poses (2026-11-28/29).** [`02_library/poses/catalog.csv`](02_library/poses/catalog.csv) lists every pose with its status; only the skeletons are in the repo, not the original clips.
+
+| Pose | Length | Use |
+|---|---|---|
+| `look-02` | 5.2 s | any product |
+| `w-side-05` | 5.2 s | any product (pose starts with feet apart: more first-frame candidates for short dresses / trousers) |
+| `w-shift-03` | 4.7 s | any product |
+| `m-shift-01` | 4.7 s | any product |
+| `w-side-04` | 4.2 s (cut before its turn) | **free hands only** |
+| `w-shift-02` | 4.5 s | **free hands only** |
+
+*Free hands only*: the pose moves the hands to the body, so a product photo holding an object (bag) fails: the object floats, changes or disappears, or a third hand appears. `run_product.py` prints a warning for that combination (product `meta.json` `holds_object` × pose `free_hands_only`). Turning poses (`w-turn-03` works, with a back photo) are not in the approved list for now. Most e-commerce product videos turn to the back within 5 s, so new poses come from a **keypoint pre-screen** of the source videos ([`pose_scan.py`](01_pipeline/scripts/pose_scan.py) + [`pose_prescreen.py`](01_pipeline/scripts/pose_prescreen.py): frontal incl. 3/4, inside a 9:16 crop, no walking, no crossed arms at the start, no cut to a close-up) before any generation; the video length follows the pose (H3 length snapped to its frame grid).
+
+**Product sweep (EXP-014): 46/48.** 8 FARM Rio products (long and mini dresses, dense print, stripes, light fabric, jumpsuit, printed trousers, a bag in the hand) × the 6 poses: **42/42 for products with free hands**; the 2 failures are the bag product on the 2 free-hands poses, as the rule predicts. Edge case: a product photo with the feet together + a pose with the feet apart gives an extra foot in some first-frame candidates (pick another candidate). [Result](04_experiments/EXP-014_2026-11-28_farm-product-sweep/result.md).
 
 > **W1 v3 ignores the clip start (ComfyUI 0.46.2 bug).** `VideoFrameSample` decodes from the start of the file and drops the trim done by `VideoTemporalCrop`, so W1 v3 always takes the first seconds of the video. Until W1 is fixed, cut the clip beforehand so it starts at 0 s, or leave the start at 0. Details in `CHANGELOG.md` #68.
 
@@ -105,7 +118,7 @@ The test workflows (W1 v1/v2, W2, W3a, W5 v1–v19, W6 v1/v2, W7) are archived i
    python -I -X utf8 "01_pipeline/scripts/run_product.py" frame0 <product> <pose> 6       # 6 first-frame candidates + candidates.html
    python -I -X utf8 "01_pipeline/scripts/run_product.py" video <product> <pose> <seed>   # video from the chosen candidate + report
    ```
-   Or by hand in ComfyUI: `motion_W5_frame0_v21` (a few image seeds), then `motion_W5_video_v21` with the chosen first frame. Poses need `motion/poses/<pose>/keypoints.json` for the reframing (`pose_keypoints.py extract` on `original.mp4`).
+   For many products and one pose, `run_product.py frame0-batch <pose> 6 <product> ...` queues all candidates at once (the image model stays loaded, ~2× faster). Check the candidates at full resolution: **count hands and feet**, sleeves, accessories. Or by hand in ComfyUI: `motion_W5_frame0_v21` (a few image seeds), then `motion_W5_video_v21` with the chosen first frame. Poses need `motion/poses/<pose>/keypoints.json` for the reframing (`pose_keypoints.py extract` on `original.mp4`); poses that fill the frame are scaled to the working framing with `normalize_pose.py`, and a pose that ends in something the flow cannot follow (a turn) is cut with `trim_pose.py`.
 6. **Optional, comparison video:** builds the original | skeleton | generated video.
    ```bash
    python -I -X utf8 "01_pipeline/scripts/catalog.py" compare caramel-tank-jeans_look-02 look-02
@@ -122,7 +135,7 @@ The test workflows (W1 v1/v2, W2, W3a, W5 v1–v19, W6 v1/v2, W7) are archived i
 
 **Good reference video:** one person, full body, static camera, good light, at least 5 s, ideally 24 fps and vertical 9:16.
 
-**Good product photo:** the model from the front, full body. For videos with a turn, a back photo helps.
+**Good product photo:** the model from the front, full body, head to feet. Free hands if possible (an object in the hand rules out 2 of the 6 poses). For videos with a turn, a back photo helps.
 
 ---
 
@@ -310,6 +323,8 @@ Measured on an RTX 4090, product `caramel-tank-jeans`, pose `look-02`, same seed
 | Bag carried in the hand | disappeared in the 20-step video (v9); **kept for the whole video** with turbo + ControlNet 0.6/0.5 (v13–v16) |
 | ComfyUI 0.46.2 bug | occasional `IndexError` in `free_memory` during VAEDecode; running again fixes it |
 | ComfyUI 0.46.2 bug (W1) | `VideoFrameSample` after `VideoTemporalCrop` ignores the crop start: W1 v3 always takes the clip from 0 s. Cut the clip beforehand |
+| Product holding a bag + pose with hands on the body | the bag floats or vanishes, or a third hand appears: request mismatch, warned by `run_product.py` |
+| Product photo feet together + pose feet apart | extra foot in some first-frame candidates (`w-side-05`): generate more candidates |
 | Pose clips from e-commerce product videos | edited videos (full body ~3–4 s → close-up → full body): only ~1 in 4 has 5.2 s without a cut; check the cut frame by frame, and that the model is fully in frame at frame 0 |
 
 ---
@@ -330,10 +345,12 @@ One folder per job, numbered in the order of the work (since 2026-11-27, `CHANGE
 │   │   ├── build_*.py          API JSON generators (one per version; they import each other)
 │   │   ├── *_api.json          workflows in API format
 │   │   └── ui/production|tools|archive/   UI workflows: the 3 in production, side tools (W7), old/test versions
-│   └── scripts/                catalog.py, generation_report.py, generation_review.py, pose_compare_page.py, W4_*.py, convert_kandinsky_sr.py
+│   └── scripts/                run_product.py (the flow), catalog.py, reframe_product.py, pose_keypoints.py, normalize_pose.py, trim_pose.py,
+│                               pose_scan.py + pose_prescreen.py (pose pre-screen), generation_report.py, generation_review.py,
+│                               detail_sheet.py, progress_page.py (live progress card), W4_*.py, convert_kandinsky_sr.py
 ├── 02_library/                 the source of truth for inputs, with status
-│   ├── poses/                  pose skeletons + catalog.csv (candidate / validated / rejected / untested)
-│   ├── products/<product>/     meta.json, description (images not versioned)
+│   ├── poses/                  pose skeletons + catalog.csv (approved / candidate / turning / isolated / rejected, free_hands_only)
+│   ├── products/<product>/     meta.json (source, risk factor, holds_object); images not versioned
 │   └── models/                 (future) model identities
 ├── 03_references/pose-videos/  reference videos and e-commerce clips (not versioned, README only)
 ├── 04_experiments/             every test: EXP-<nnn>_<date>_<slug>/ with plan.md, runs.csv, result.md

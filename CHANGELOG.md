@@ -11,6 +11,9 @@ Path abbreviations:
 
 ---
 
+## 2026-11-29 — #87 README brought up to date
+README: the pose library section (6 approved poses, free-hands rule and warning, pose pre-screen, video length follows the pose), EXP-014 result (46/48), step 5 (`frame0-batch`, count hands/feet, `normalize_pose.py`, `trim_pose.py`), product photo advice, new lessons (bag × hands-on-body pose, feet together × feet apart), repository layout (scripts, catalog statuses, product `meta.json`). CLAUDE.md: EXP-014 line.
+
 ## 2026-11-29 — #86 EXP-014: FARM product sweep (8 products × 6 poses, 48 videos)
 **Requested by the user:** test every approved pose on a random group of FARM products (full body), one phase per pose, to find edge cases and measure accuracy. 8 products downloaded with the user's authorization (images local only; `02_library/products/farm-*/meta.json` with name, URL, risk factor, `holds_object`).
 **Result (user's check, all phases): 46/48.** Products with free hands work on all 6 poses (after first-frame choice). The bag product fails only on the 2 free-hands poses (`w-side-04`, `w-shift-02`). Edge case: product photo with feet together + pose with feet apart → extra foot at frame 0 (`w-side-05`, solved by more candidates).
