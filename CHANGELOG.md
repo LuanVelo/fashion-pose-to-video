@@ -11,6 +11,11 @@ Path abbreviations:
 
 ---
 
+## 2026-11-29 — #96 EXP-015: colour drift corrected against the video's own frame 0 (waiting for the user)
+**Plan approved by the user.** Diagnosis: frame 0 of the video matches the still; the video then drifts darker (background −10, person −11 levels by the middle), white balance shifts slightly, product-dependent (~0 on the striped knit).
+**`color_match.py` new mode `bg`** (default stays `white`): per-channel gain that brings the background of each frame (border strips, pixels near the frame-0 background colour, `BG_TOL` 45) back to the background of the video's own frame 0, smoothed over 12 frames. **New `color_eval.py`**: N panels playing together (original | still | versions) + drift numbers against frame 0.
+**Result (48 upscaled videos):** background gap −10.3 → **−1.6** (A #95: −4.4), worst 2.7, 48/48 within 3 levels; white balance within ±0.01 (A made it warmer). Visual (8): neutral, no cast, the 3 videos A darkened are left as they were. Person on low-motion poses can stay slightly darker than frame 0. Outputs `video_1080x1920_color_v2.mp4` + `compare_color_v2.mp4` per folder, page `OUT/motion/upscale/EXP-014/EXP-015_review.html`. `04_experiments/EXP-015_…/result.md`.
+
 ## 2026-11-29 — #95 Colour match applied to the 48 upscaled EXP-014 videos (partial result)
 **Requested by the user:** colour-correct the upscaled videos. `color_match.py` (white mode, unchanged) on each `OUT/motion/upscale/EXP-014/<name>/video_1080x1920_00001_.mp4` with its chosen first frame (`IN/motion/frame0/<name>__s<seed>.png`) → new `video_1080x1920_color.mp4` next to it (the upscaled file is kept).
 **New `01_pipeline/scripts/color_compare.py`:** original | chosen still | corrected, playing together, labelled, + mean luminance (still vs mid-to-end of both videos) → `compare_color.mp4` in each folder.

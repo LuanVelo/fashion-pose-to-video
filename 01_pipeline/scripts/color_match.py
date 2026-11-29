@@ -6,11 +6,14 @@ for each channel, the frame's 2nd and 98th percentiles are mapped linearly onto 
 smoothed over time (so it never flickers) and blended by --strength. The reference is the chosen first frame.
 Mode "white" (default): a per-channel GAIN only, from the bright end (90th percentile: background, light fabric),
 so whites come back to the first frame's level and blacks stay black (no lifted shadows, no colour cast on hair/skin).
+Mode "bg" (EXP-015): per-channel gain that brings the BACKGROUND of each frame (border strips, pixels close to the
+frame-0 background colour) back to the background of the video's own frame 0 (frame 0 matches the still; the video
+then drifts darker). Fixes brightness and white-balance drift together; the first_frame argument is not used.
 Mode "levels": the 2nd-98th percentile linear map (stronger, but it lifts shadows and can tint dark areas).
 
 Writes a NEW file (the original video is never touched), copying the audio track.
 
-Usage: python -I -X utf8 color_match.py <video.mp4> <first_frame.png> <out.mp4> [--mode=white|levels] [--strength=1.0] [--smooth=12]
+Usage: python -I -X utf8 color_match.py <video.mp4> <first_frame.png> <out.mp4> [--mode=white|levels|bg] [--strength=1.0] [--smooth=12]
 """
 import sys
 from fractions import Fraction
@@ -20,6 +23,7 @@ from PIL import Image
 
 LO, HI = 2, 98
 MODE = "white"
+BG_TOL = 45  # mode bg: a border pixel counts as background if every channel is within this of the frame-0 background colour
 
 
 def pct(a):
@@ -38,8 +42,23 @@ def main(src, ref_path, out, strength=1.0, smooth=12):
     rlo, rhi = pct(ref)
     rw = np.percentile(ref[::4, ::4].reshape(-1, 3), 90, axis=0)
     g, o = [], []
+    if MODE == "bg":  # EXP-015: background of each frame back to the background of the video's own frame 0
+        bw, bh = int(W * 0.12), int(H * 0.06)
+
+        def border(a):
+            return np.concatenate([a[:, :bw].reshape(-1, 3), a[:, -bw:].reshape(-1, 3), a[:bh, bw:-bw].reshape(-1, 3)])
+
+        b0 = border(frames[0])
+        bg_col = np.median(b0, axis=0)
+        keep0 = np.abs(b0 - bg_col).max(1) < BG_TOL
+        ref_bg = b0[keep0].mean(0)
     for a in frames:
-        if MODE == "white":  # x' = x * ref_white / frame_white
+        if MODE == "bg":
+            b = border(a)
+            keep = keep0 & (np.abs(b - bg_col).max(1) < BG_TOL)  # background in frame 0 and still background-like now
+            g.append(ref_bg / np.maximum(b[keep].mean(0), 1.0) if keep.sum() > 1000 else np.ones(3))
+            o.append(np.zeros(3))
+        elif MODE == "white":  # x' = x * ref_white / frame_white
             fw = np.percentile(a[::4, ::4].reshape(-1, 3), 90, axis=0)
             g.append(rw / np.maximum(fw, 1.0))
             o.append(np.zeros(3))
