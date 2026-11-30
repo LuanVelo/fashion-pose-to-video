@@ -280,9 +280,9 @@ The upscale sharpens face, hair and fabric and delivers the 1080×1920 size plat
 1. Decode the video into frames (arrays of RGB values, 0–255).
 2. In every frame, take the **background**: left and right strips (12 % of the width each) and a top strip (6 % of the height), keeping only pixels close to the frame-0 background colour (within 45 levels per channel), so arms and hair that enter the strips are ignored.
 3. Per colour channel, gain = background mean of frame 0 ÷ background mean of this frame (frame 0 gives 1.00; mid-clip typically 1.05–1.10).
-4. Smooth the gains over 12 frames (half a second), so the correction follows the slow drift and never flickers.
+4. No smoothing over time (since #99): each frame gets its own gain. The background is static and measured on many pixels, so the gain is stable from frame to frame (±0.15 levels), and a per-frame gain also removes the **fast** changes: the W5 flash (frames 0–3 darken by up to 20 levels) and the W6 step at frame 16 (the upscaler works in blocks; the first block comes out 2–8 levels brighter). The first version smoothed over 12 frames and missed both, which showed as a blink at the start of the clip.
 5. Multiply every pixel of the frame by its channel gain (values above 255 are clipped). A different gain per channel also brings the white balance back.
-6. Re-encode H.264 (crf 14) and copy the audio unchanged → `video_1080x1920_color_v2.mp4` next to the upscaled file, which is kept.
+6. Re-encode H.264 (crf 14) and copy the audio unchanged → `video_1080x1920_color_v3.mp4` next to the upscaled file, which is kept.
 
 **What changes:** only the colour values of the pixels (a multiplication per channel). Resolution, frame count, fps, audio, shapes, motion and faces are unchanged; nothing moves or is invented. The only side effect is one more H.264 encode, not visible at crf 14.
 
@@ -291,10 +291,10 @@ The upscale sharpens face, hair and fabric and delivers the 1080×1920 size plat
 | Command | `color_batch.py <tag>` (all videos of a batch) or `color_match.py <video> <video> <out> --mode=bg` (one) |
 | Reference | the video's own frame 0 (not the still) |
 | Background region | left/right 12 % + top 6 %, tolerance 45 levels (`BG_TOL`) |
-| Smoothing | 12 frames |
+| Smoothing | none (`--smooth=1`; the v2 files used 12) |
 | Time | seconds per video (CPU) |
 
-**Result (48 videos):** background gap to frame 0 −10.3 → −1.6 levels (worst 2.7), white balance within ±0.01, no cast on skin or garments. The first attempt (whole-frame 90th percentile matched to the still) fixed only half of the gap and warmed the image; it is kept as `--mode=white` for reference. Limit: the background is the ruler, so if the person drifts more than the background (low-motion poses) that extra part stays.
+**Result (48 videos):** background gap to frame 0 −10.3 → −1.6 levels (worst 2.7), white balance within ±0.01, no cast on skin or garments. The first attempt (whole-frame 90th percentile matched to the still) fixed only half of the gap and warmed the image; it is kept as `--mode=white` for reference. Blink check (#99, worst videos): largest background step between frames 13 → ≤1.1 levels; the person's start drop ~22 → ~6 levels. Limit: the background is the ruler, so if the person drifts more than the background (low-motion poses) that extra part stays.
 
 ---
 

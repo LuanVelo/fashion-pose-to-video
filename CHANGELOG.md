@@ -11,6 +11,11 @@ Path abbreviations:
 
 ---
 
+## 2026-11-29 — #99 Colour match v3: per-frame gain removes the start blink
+User: the landing-page videos blink in the first frames. **Cause (measured on the 48 EXP-014 videos), both in generation:** (1) W5: frame 0 is the chosen still, then frames 1–3 darken fast (background up to −20 levels; ~0 on striped-knit-dress); (2) W6 (RelayVSR works in blocks): a 2–8 level step down at frame 16 in 45/48 videos. The colour match v2 (#97) smoothed its gain over 12 frames, so it followed the slow drift but not these fast changes (worst background step 12.9 → 12.0 only).
+**Change:** `color_match.py` default `--smooth` 12 → **1** (per-frame gain, mode `bg`; the static background measured on many pixels is stable frame to frame); `color_batch.py` passes `--smooth=1` and writes **`video_1080x1920_color_v3.mp4`** (v2 files kept).
+**Result (48 videos):** largest background step between frames: mean 5.1 → **0.8**, worst 12.4 → **1.8** (orig 13.7); largest background gap to frame 0 worst 20.4 → 3.1; frame-to-frame noise 0.12 (no new flicker); white balance worst 0.015; person drop frame 0→3: mean −7.4 → −3.7, worst −31 → −15 (the person darkens more than the background). Side-by-side (original | still | v2 | v3) `compare_flicker.mp4` in the 2 worst folders. Share folder `OUT/motion/share/EXP-014_store-a_1080_color_v3/` (48 by pose, 280 MB). Docs: technical guide section 9, CLAUDE.md, troubleshooting row. Possible source fixes (not planned): W6 block size/overlap; W5 start (prompt, or drop the first frames).
+
 ## 2026-11-29 — #98 Colour match registered as stage 4 of the flow
 User: register the colour correction as a new stage of the project. `docs/technical-guide.md`: new section **9. Stage 4 · Colour match** (why, the 6 steps of the script, what changes and what does not, settings, result, limit); sections 9–14 renumbered to 10–15 (TOC and anchors); architecture diagram "Stages 3–4 · Delivery"; performance row. `README.md`: diagram node + "How it works" step 6. `CLAUDE.md`: production flow item 4. No code change.
 

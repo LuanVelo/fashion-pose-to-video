@@ -11,9 +11,13 @@ frame-0 background colour) back to the background of the video's own frame 0 (fr
 then drifts darker). Fixes brightness and white-balance drift together; the first_frame argument is not used.
 Mode "levels": the 2nd-98th percentile linear map (stronger, but it lifts shadows and can tint dark areas).
 
+Smoothing (--smooth, frames): 1 since #99 (per-frame gain, mode bg). The background is static, so a per-frame gain is
+stable, and it also removes the fast changes: the W5 flash of frames 0-3 and the W6 step at frame 16 (12 frames
+of smoothing, EXP-015 / color_v2, missed them). Use 12 for modes white/levels.
+
 Writes a NEW file (the original video is never touched), copying the audio track.
 
-Usage: python -I -X utf8 color_match.py <video.mp4> <first_frame.png> <out.mp4> [--mode=white|levels|bg] [--strength=1.0] [--smooth=12]
+Usage: python -I -X utf8 color_match.py <video.mp4> <first_frame.png> <out.mp4> [--mode=white|levels|bg] [--strength=1.0] [--smooth=1]
 """
 import sys
 from fractions import Fraction
@@ -31,7 +35,7 @@ def pct(a):
     return np.percentile(small, LO, axis=0), np.percentile(small, HI, axis=0)
 
 
-def main(src, ref_path, out, strength=1.0, smooth=12):
+def main(src, ref_path, out, strength=1.0, smooth=1):
     c = av.open(src)
     vs = c.streams.video[0]
     rate = vs.average_rate
@@ -106,4 +110,4 @@ if __name__ == "__main__":
     opts = {a[2:].split("=")[0]: a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--")}
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     MODE = opts.get("mode", "bg")
-    main(args[0], args[1], args[2], float(opts.get("strength", 1.0)), int(opts.get("smooth", 12)))
+    main(args[0], args[1], args[2], float(opts.get("strength", 1.0)), int(opts.get("smooth", 1)))
